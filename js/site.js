@@ -927,11 +927,11 @@
     return { refresh: function () { rebuild(true); } };
   }
 
-  function setupMenuPrice(root) {
+  function setupMenuPreview(root) {
     var noop = function () {};
     if (!root) return { refresh: noop };
     var dialog = root.querySelector(".menu-preview-dialog");
-    var buttons = Array.prototype.slice.call(root.querySelectorAll(".menu-price-photo"));
+    var buttons = Array.prototype.slice.call(root.querySelectorAll(".menu-card-open, .menu-price-photo"));
     if (!dialog || !buttons.length) return { refresh: noop };
 
     var image = dialog.querySelector(".menu-preview-image");
@@ -940,6 +940,9 @@
     var prevButton = dialog.querySelector(".menu-preview-prev");
     var nextButton = dialog.querySelector(".menu-preview-next");
     var indicator = dialog.querySelector(".menu-preview-indicator");
+    var previewTitle = dialog.querySelector(".menu-preview-title");
+    var previewText = dialog.querySelector(".menu-preview-text");
+    var orderButton = dialog.querySelector(".menu-preview-order");
     var index = 0;
     var lastTrigger = null;
     var swipe = null;
@@ -951,8 +954,16 @@
     function update() {
       var source = buttons[index].querySelector("img");
       if (!source) return;
+      var key = buttons[index].getAttribute("data-preview") || "";
+      var data = (window.NAURA_MENU_PREVIEWS || {})[key] || { title: "", text: "" };
+      var label = data.title.replace(/:$/, "");
       image.src = source.getAttribute("src");
-      image.alt = source.getAttribute("alt");
+      image.alt = "";
+      previewTitle.textContent = data.title;
+      previewText.textContent = data.text;
+      orderButton.textContent = "Pesan " + label;
+      orderButton.href = "https://api.whatsapp.com/send/?phone=628176656999&text=" +
+        encodeURIComponent("Saya pesan " + label) + "&type=phone_number&app_absent=0";
       indicator.textContent = pad(index + 1) + " / " + pad(buttons.length);
       prevButton.disabled = index === 0;
       nextButton.disabled = index === buttons.length - 1;
@@ -979,8 +990,8 @@
     }
 
     root.addEventListener("click", function (event) {
-      var photo = event.target.closest(".menu-price-photo");
-      if (photo) open(photo);
+      var trigger = event.target.closest(".menu-card-open, .menu-price-photo");
+      if (trigger) open(trigger);
     });
 
     closeButton.addEventListener("click", function () {
@@ -1214,7 +1225,8 @@
     var testimoniRoot = document.querySelector("[data-carousel='testimoni']");
     var reviewCards = setupReviewCards(testimoniRoot);
     var menuPriceRoot = document.querySelector("[data-carousel='menu-harga']");
-    var menuPreview = setupMenuPrice(menuPriceRoot);
+    var menuPreview = setupMenuPreview(menuPriceRoot);
+    setupMenuPreview(document.getElementById("masakan"));
     var instances = [];
     var docs = createCarousel(document.querySelector("[data-carousel='docs']"), {
       viewport: ".doc-viewport",

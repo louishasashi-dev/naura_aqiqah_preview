@@ -36,17 +36,17 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     menu1: {
-      src: "assets/img/menu_dan_boneka/menu/menu-biasa/menu1.jpg",
-      alt: "Foto menu Naura Aqiqah 1",
-      label: "Menu 1",
+      src: "assets/img/menu_dan_boneka/revisi-baru/paket-masakan-hemat-naura.jpeg",
+      alt: "",
+      label: "Paket Hemat",
       status: "ALTERNATIF",
       verified: false,
       enabled: true
     },
     menu2: {
-      src: "assets/img/menu_dan_boneka/menu/menu-kebuli/menukebuli1.jpg",
-      alt: "Foto menu Naura Aqiqah 2",
-      label: "Menu 2",
+      src: "assets/img/menu_dan_boneka/revisi-baru/paket-masakan-exclusive-naura.jpeg",
+      alt: "",
+      label: "Paket Exclusive",
       status: "ALTERNATIF",
       verified: false,
       enabled: true
@@ -123,5 +123,32 @@ window.NAURA_ASSETS = {
       verified: false,
       enabled: false
     }
+  }
+};
+
+window.NAURA_MENU_PREVIEWS = {
+  "price-nasibox": {
+    title: "Paket Nasi Box Naura Aqiqah :",
+    text: "Paket Nasi Box Naura Aqiqah :\n\n* Box Exclusive dg design warna Pink 🩷 dan Biru 💙(bisa pilih salah satu)\n* Free Kantong Kresek sesuai jumlah box\n* Goodie Bag Naura Aqiqah 1 Pcs\n* Free Ongkir Pemesanan minimal 100 Box utk wilayah Jakarta Barat dan Tangerang dg Radius Maximal 20Km dari Dapur Naura Aqiqah\n* Pesanan dibawah 100 Box ada biaya kirim 120.000/kiriman (utk Wilayah Jakarta Barat & Tangerang)\n* Utk wilayah Bogor, Bekasi, Depok, Jakarta Timur, Jakarta Selatan, Jakarta Utara masih ada biaya kirim tambahan (Tergantung jarak)\n\n\n\nUntuk Pemesanan diluar menu tersebut bisa Request sesuai permintaan."
+  },
+  "price-kambing": {
+    title: "Paket Kambing dan Biaya Masak (Dengan Kambing Jantan)",
+    text: "Paket Kambing dan Biaya Masak (Dengan Kambing Jantan)\n\n\n\nYang di dapatkan dari paket Kambing+Masak saja :\n\n* Olahan Daging : Sate/Semur/Rendang/Teriyaki\n* Olahan Tulang : Gulai/Soup/Tongseng*\n* Mix Vegetables (Pengganti Acar)\n\n\n\nFree :\n\n* Kartu Ucapan Berwarna\n* Risalah Aqiqah\n* Undangan Digital\n* Dokumentasi Penyembelihan\n* Mug Foto 1 Pcs\n* Sertifikat Bingkai 1 Pcs\n* Goodie Bag Pink 1 Pcs\n\n\n\nHarga Belum Termasuk :\n\n* Biaya Kirim (Tergantung wilayah pengiriman)\n* Biaya Bungkus Perporsi (Jika ingin dibungkus)\n* Untuk Olahan Tongseng ada penambahan biaya 100.000/Pesanan"
+  },
+  "price-hemat": {
+    title: "Paket Hemat (Nasi Box dan dg Kambing Jantan)",
+    text: "Paket Hemat (Nasi Box dan dg Kambing Jantan)\n\n\n\nIsi Nasi Box :\n\n* Nasi Putih\n* Mix Vegetables\n* Kerupuk\n* Sate isi 4 tusuk (utk paket laki² dibawah 100 box msh ada sisa sate/olahan daging)\n* Gulai 1 Porsi (utk paket laki² dibawah 100 box msh ada sisa gulai/olahan tulang)\n* Air Mineral Gelas\n* Sendok\n* Kartu ucapan dlm box\n* Box foto exclusive\n* Kantong Kresek setiap box\n\n\n\nFree :\n\n* Undangan Digital\n* Dokumentasi Penyembelihan\n* Mug Foto 1 Pcs\n* Sertifikat Bingkai 1 Pcs\n* Free ongkir jakarta barat dan tangerang\n* Goodie Bag Pink 1 Pcs"
+  },
+  "price-exclusive": {
+    title: "Paket Exclusive (Nasi Box dan dg Kambing Jantan)",
+    text: "Paket Exclusive (Nasi Box dan dg Kambing Jantan)\n\n\n\nIsi Nasi Box :\n\n* Nasi Putih\n* Mix Vegetables\n* Kerupuk\n* Sate isi 4 tusuk (utk paket laki² dibawah 100 box msh ada sisa sate/olahan daging)\n* Gulai 1 Porsi (utk paket laki² dibawah 100 box msh ada sisa gulai/olahan tulang)\n* Minuman Fruit Tea Pouch\n* Pisang\n* Sendok\n* Kartu ucapan dlm box berwarna\n* Box foto exclusive (bisa tanpa foto)\n* Kantong Kresek setiap box\n\n\n\nFree :\n\n* Undangan Digital\n* Dokumentasi Penyembelihan\n* Mug Foto 1 Pcs\n* Sertifikat Bingkai 1 Pcs\n* Sajadah/Playmate (pilih salah satu)\n* Boneka Domba\n* Free ongkir jakarta barat dan tangerang\n* Goodie Bag Pink 1 Pcs"
+  },
+  "menu-hemat": {
+    title: "Paket Hemat (Nasi Box dan dg Kambing Jantan)",
+    text: "Paket Hemat (Nasi Box dan dg Kambing Jantan)\n\n\n\nIsi Nasi Box :\n\n* Nasi Putih\n* Acar\n* Kerupuk\n* Sate isi 4 tusuk\n* Gulai 1 Porsi\n* Air Mineral Gelas\n* Sendok\n* Kartu ucapan dlm box\n* Box foto exclusive\n* Kantong Kresek setiap box\n\n\n\nFree :\n\n* Undangan Digital\n* Dokumentasi Penyembelihan\n* Mug Foto 1 Pcs\n* Sertifikat Bingkai 1 Pcs\n* Free ongkir jakarta barat dan tangerang\n* Goodie Bag Pink 1 Pcs"
+  },
+  "menu-exclusive": {
+    title: "Paket Exclusive (Nasi Box dan dg Kambing Jantan)",
+    text: "Paket Exclusive (Nasi Box dan dg Kambing Jantan)\n\n\n\nIsi Nasi Box :\n\n* Nasi Putih\n* Acar\n* Kerupuk\n* Sate isi 4 tusuk\n* Gulai 1 Porsi\n* Minuman Fruit Tea Pouch\n* Pisang\n* Sendok\n* Kartu ucapan dlm box\n* Box foto exclusive\n* Kantong Kresek setiap box\n\n\n\nFree :\n\n* Undangan Digital\n* Dokumentasi Penyembelihan\n* Mug Foto 1 Pcs\n* Sertifikat Bingkai 1 Pcs\n* Sajadah/Playmate (pilih salah satu)\n* Boneka Domba\n* Free ongkir jakarta barat dan tangerang\n* Goodie Bag Pink 1 Pcs"
   }
 };

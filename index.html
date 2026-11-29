@@ -12,9 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
     <title>Naura Aqiqah &amp; Catering — Ahlinya Aqiqah Kambing Jantan</title>
-    <link rel="stylesheet" href="css/style.css?v=20261127j">
-    <script src="js/assets.js?v=20261127j" defer></script>
-    <script src="js/site.js?v=20261127j" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=20261127m">
+    <script src="js/assets.js?v=20261127m" defer></script>
+    <script src="js/site.js?v=20261127m" defer></script>
 </head>
 
 <body>
@@ -221,16 +221,50 @@
                 </div>
                 <div class="menu-grid">
                     <article class="menu-card">
-                        <div class="menu-photo asset-slot" data-asset="menu1"></div>
-                        <h3>Pilihan 1</h3>
-                        <p>Hidangan Naura Aqiqah</p>
+                        <button class="menu-card-open" type="button" data-preview="menu-hemat" aria-haspopup="dialog"
+                            aria-label="Lihat detail paket 1">
+                            <span class="menu-photo asset-slot" data-asset="menu1"></span>
+                            <span class="menu-card-title">Paket Hemat (Nasi Box dan dg Kambing Jantan)</span>
+                            <span class="menu-card-hint">klik untuk melihat detail</span>
+                        </button>
                     </article>
                     <article class="menu-card">
-                        <div class="menu-photo asset-slot" data-asset="menu2"></div>
-                        <h3>Pilihan 2</h3>
-                        <p>Hidangan Naura Aqiqah</p>
+                        <button class="menu-card-open" type="button" data-preview="menu-exclusive" aria-haspopup="dialog"
+                            aria-label="Lihat detail paket 2">
+                            <span class="menu-photo asset-slot" data-asset="menu2"></span>
+                            <span class="menu-card-title">Paket Exclusive (Nasi Box dan dg Kambing Jantan)</span>
+                            <span class="menu-card-hint">klik untuk melihat detail</span>
+                        </button>
                     </article>
                 </div>
+                <dialog class="menu-preview-dialog" id="menu-detail-dialog" aria-labelledby="menu-detail-heading">
+                    <button class="menu-preview-close" type="button" aria-label="Tutup preview menu masakan">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" focusable="false">
+                            <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <div class="menu-preview-head">
+                        <h2 id="menu-detail-heading">MENU MASAKAN</h2>
+                        <div class="menu-preview-indicator" aria-live="polite">01 / 02</div>
+                    </div>
+                    <div class="menu-preview-layout">
+                        <div class="menu-preview-stage">
+                            <img class="menu-preview-image" alt="" draggable="false">
+                        </div>
+                        <div class="menu-preview-body">
+                            <h3 class="menu-preview-title"></h3>
+                            <div class="menu-preview-text" tabindex="0"></div>
+                            <a class="btn btn-primary menu-preview-order" target="_blank" rel="noopener">Pesan Paket</a>
+                        </div>
+                    </div>
+                    <div class="menu-preview-controls">
+                        <button class="menu-preview-nav menu-preview-prev" type="button" disabled
+                            aria-label="Menu masakan sebelumnya">‹</button>
+                        <button class="menu-preview-nav menu-preview-next" type="button"
+                            aria-label="Menu masakan berikutnya">›</button>
+                    </div>
+                </dialog>
             </div>
         </section>
 
@@ -239,41 +273,55 @@
                 <div class="section-head center">
                     <span class="eyebrow">Pilihan Menu</span>
                     <h2 id="menu-price-title">DAFTAR MENU &amp; HARGA</h2>
-                    <p>Ketuk foto untuk melihat detail</p>
                 </div>
                 <div class="doc-carousel menu-price-carousel" data-carousel="menu-harga" aria-roledescription="carousel"
                     aria-label="Daftar menu dan harga Naura Aqiqah">
                     <div class="doc-viewport menu-price-viewport">
                         <div class="doc-track menu-price-track">
-                            <article class="doc-card menu-price-card">
-                                <button class="menu-price-photo" type="button" aria-haspopup="dialog"
-                                    aria-label="Lihat detail daftar menu dan harga 1"><img src="assets/img/section-menu/1.png"
-                                        alt="Daftar menu dan harga Naura Aqiqah 1" loading="lazy" decoding="async"></button>
-                                <span class="menu-price-hint">Ketuk foto untuk melihat detail</span>
+                            <article class="doc-card menu-price-card menu-price-cover">
+                                <span class="menu-price-media"><img
+                                        src="assets/img/menu_dan_boneka/revisi-baru/sampul_atau_foto%20awal.jpeg" alt=""
+                                        loading="lazy" decoding="async" draggable="false"></span>
                             </article>
                             <article class="doc-card menu-price-card">
-                                <button class="menu-price-photo" type="button" aria-haspopup="dialog"
-                                    aria-label="Lihat detail daftar menu dan harga 2"><img src="assets/img/section-menu/2.png"
-                                        alt="Daftar menu dan harga Naura Aqiqah 2" loading="lazy" decoding="async"></button>
-                                <span class="menu-price-hint">Ketuk foto untuk melihat detail</span>
+                                <button class="menu-price-photo" type="button" data-preview="price-nasibox"
+                                    aria-haspopup="dialog" aria-label="Lihat detail paket 2">
+                                    <span class="menu-price-media"><img
+                                            src="assets/img/menu_dan_boneka/revisi-baru/pricelist_nasibox.jpeg" alt=""
+                                            loading="lazy" decoding="async" draggable="false"></span>
+                                    <span class="menu-price-title">Paket Nasi Box Naura Aqiqah :</span>
+                                    <span class="menu-price-hint">klik untuk melihat detail</span>
+                                </button>
                             </article>
                             <article class="doc-card menu-price-card">
-                                <button class="menu-price-photo" type="button" aria-haspopup="dialog"
-                                    aria-label="Lihat detail daftar menu dan harga 3"><img src="assets/img/section-menu/3.png"
-                                        alt="Daftar menu dan harga Naura Aqiqah 3" loading="lazy" decoding="async"></button>
-                                <span class="menu-price-hint">Ketuk foto untuk melihat detail</span>
+                                <button class="menu-price-photo" type="button" data-preview="price-kambing"
+                                    aria-haspopup="dialog" aria-label="Lihat detail paket 3">
+                                    <span class="menu-price-media"><img
+                                            src="assets/img/menu_dan_boneka/revisi-baru/pricelist_kambing_dan_masak.jpeg"
+                                            alt="" loading="lazy" decoding="async" draggable="false"></span>
+                                    <span class="menu-price-title">Paket Kambing dan Biaya Masak (Dengan Kambing Jantan)</span>
+                                    <span class="menu-price-hint">klik untuk melihat detail</span>
+                                </button>
                             </article>
                             <article class="doc-card menu-price-card">
-                                <button class="menu-price-photo" type="button" aria-haspopup="dialog"
-                                    aria-label="Lihat detail daftar menu dan harga 4"><img src="assets/img/section-menu/4.jpg"
-                                        alt="Daftar menu dan harga Naura Aqiqah 4" loading="lazy" decoding="async"></button>
-                                <span class="menu-price-hint">Ketuk foto untuk melihat detail</span>
+                                <button class="menu-price-photo" type="button" data-preview="price-hemat"
+                                    aria-haspopup="dialog" aria-label="Lihat detail paket 4">
+                                    <span class="menu-price-media"><img
+                                            src="assets/img/menu_dan_boneka/revisi-baru/pricelist_pakethemat.jpeg" alt=""
+                                            loading="lazy" decoding="async" draggable="false"></span>
+                                    <span class="menu-price-title">Paket Hemat (Nasi Box dan dg Kambing Jantan)</span>
+                                    <span class="menu-price-hint">klik untuk melihat detail</span>
+                                </button>
                             </article>
                             <article class="doc-card menu-price-card">
-                                <button class="menu-price-photo" type="button" aria-haspopup="dialog"
-                                    aria-label="Lihat detail daftar menu dan harga 5"><img src="assets/img/section-menu/5.jpg"
-                                        alt="Daftar menu dan harga Naura Aqiqah 5" loading="lazy" decoding="async"></button>
-                                <span class="menu-price-hint">Ketuk foto untuk melihat detail</span>
+                                <button class="menu-price-photo" type="button" data-preview="price-exclusive"
+                                    aria-haspopup="dialog" aria-label="Lihat detail paket 5">
+                                    <span class="menu-price-media"><img
+                                            src="assets/img/menu_dan_boneka/revisi-baru/pricelist-paketexclusive.jpeg" alt=""
+                                            loading="lazy" decoding="async" draggable="false"></span>
+                                    <span class="menu-price-title">Paket Exclusive (Nasi Box dan dg Kambing Jantan)</span>
+                                    <span class="menu-price-hint">klik untuk melihat detail</span>
+                                </button>
                             </article>
                         </div>
                     </div>
@@ -284,7 +332,7 @@
                         <button class="doc-control menu-price-next" type="button"
                             aria-label="Menu dan harga berikutnya"><span aria-hidden="true">→</span></button>
                     </div>
-                    <dialog class="menu-preview-dialog" id="menu-preview-dialog" aria-labelledby="menu-preview-title">
+                    <dialog class="menu-preview-dialog" id="menu-price-dialog" aria-labelledby="menu-price-preview-heading">
                         <button class="menu-preview-close" type="button" aria-label="Tutup preview menu dan harga">
                             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" focusable="false">
                                 <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"
@@ -292,17 +340,24 @@
                             </svg>
                         </button>
                         <div class="menu-preview-head">
-                            <h2 id="menu-preview-title">DAFTAR MENU &amp; HARGA</h2>
-                            <div class="menu-preview-indicator" aria-live="polite">01 / 05</div>
+                            <h2 id="menu-price-preview-heading">DAFTAR MENU &amp; HARGA</h2>
+                            <div class="menu-preview-indicator" aria-live="polite">01 / 04</div>
                         </div>
-                        <div class="menu-preview-stage">
-                            <img class="menu-preview-image" alt="" draggable="false">
+                        <div class="menu-preview-layout">
+                            <div class="menu-preview-stage">
+                                <img class="menu-preview-image" alt="" draggable="false">
+                            </div>
+                            <div class="menu-preview-body">
+                                <h3 class="menu-preview-title"></h3>
+                                <div class="menu-preview-text" tabindex="0"></div>
+                                <a class="btn btn-primary menu-preview-order" target="_blank" rel="noopener">Pesan Paket</a>
+                            </div>
                         </div>
                         <div class="menu-preview-controls">
                             <button class="menu-preview-nav menu-preview-prev" type="button" disabled
-                                aria-label="Menu sebelumnya">‹</button>
+                                aria-label="Menu dan harga sebelumnya">‹</button>
                             <button class="menu-preview-nav menu-preview-next" type="button"
-                                aria-label="Menu berikutnya">›</button>
+                                aria-label="Menu dan harga berikutnya">›</button>
                         </div>
                     </dialog>
                 </div>

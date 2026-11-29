@@ -909,40 +909,74 @@ h3 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   margin-inline: auto;
+  align-items: stretch;
 }
 
 .menu-card {
-  padding: 18px 18px 24px;
+  display: flex;
+  height: 100%;
+  padding: 18px;
   border: 1px solid var(--card-outline);
   border-radius: var(--radius);
   background: #fff;
   box-shadow: var(--card-shadow);
+}
+
+.menu-card-open {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
   text-align: center;
 }
 
 .menu-photo {
+  display: block;
   width: 100%;
-  aspect-ratio: 1;
-  margin-bottom: 18px;
-  border: 4px solid #fff;
-  border-radius: 50%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--paper);
   box-shadow: 0 6px 16px rgba(80, 21, 9, 0.08);
-  transition: transform 0.25s ease;
 }
 
-.menu-card:hover .menu-photo {
-  transform: translateY(-6px) scale(1.02);
+.menu-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-.menu-card h3 {
-  margin-bottom: 4px;
-  font-size: 1.15rem;
+.menu-card-title {
+  color: var(--brown);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
 }
 
-.menu-card p {
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+.menu-card-hint,
+.menu-price-hint {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.menu-card-open:focus-visible,
+.menu-price-photo:focus-visible {
+  outline: 3px solid var(--olive);
+  outline-offset: 3px;
 }
 
 .doc-note {
@@ -1087,18 +1121,33 @@ h3 {
   flex-direction: column;
 }
 
-.menu-price-photo {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 0;
-  background: var(--paper);
-  cursor: pointer;
+.menu-price-cover {
+  min-width: 0;
 }
 
-.menu-price-photo img {
+.menu-price-photo {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+
+.menu-price-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.menu-price-media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -1108,13 +1157,22 @@ h3 {
   -webkit-user-drag: none;
 }
 
-.menu-price-hint {
-  display: block;
-  padding: 12px 16px 18px;
+.menu-price-cover .menu-price-media {
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.menu-price-title {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px 2px;
   color: var(--brown);
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.35;
 }
 
 .doc-body {
@@ -1656,9 +1714,15 @@ body.menu-preview-open {
   font-weight: 800;
 }
 
+.menu-preview-layout {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
 .menu-preview-stage {
   position: relative;
-  flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
   background: var(--paper);
@@ -1680,6 +1744,46 @@ body.menu-preview-open {
   object-position: center;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.menu-preview-body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 0 24px 8px;
+}
+
+.menu-preview-title {
+  flex: 0 0 auto;
+  margin: 0 0 12px;
+  color: var(--brown);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.menu-preview-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 12px;
+  color: var(--brown);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.menu-preview-order {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-top: 12px;
+  min-height: 44px;
+}
+
+.menu-preview-order:focus-visible,
+.menu-preview-text:focus-visible {
+  outline: 3px solid var(--olive);
+  outline-offset: 2px;
 }
 
 .menu-preview-controls {
@@ -2205,6 +2309,16 @@ body.menu-preview-open {
     padding-top: 24px;
   }
 
+  .menu-preview-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 42vh) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 42dvh) minmax(0, 1fr);
+  }
+
+  .menu-preview-body {
+    padding: 12px 18px 8px;
+  }
+
   .header-inner,
   .header-inner.nav-normal {
     width: 100%;
@@ -2438,6 +2552,45 @@ body.menu-preview-open {
   }
 }
 
+@media (max-height: 520px) and (orientation: landscape) {
+  .menu-preview-dialog {
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .menu-preview-head {
+    padding: 8px 64px 6px 16px;
+  }
+
+  .menu-preview-layout {
+    grid-template-rows: minmax(0, 28dvh) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 28vh) minmax(0, 1fr);
+  }
+
+  .menu-preview-body {
+    padding: 6px 14px 4px;
+  }
+
+  .menu-preview-title {
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+  }
+
+  .menu-preview-text {
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  .menu-preview-order {
+    margin-top: 4px;
+    min-height: 44px;
+  }
+
+  .menu-preview-controls {
+    padding: 6px 16px 8px;
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --header-h: 64px;
@@ -2453,6 +2606,32 @@ body.menu-preview-open {
 
   .menu-preview-head {
     padding: 14px 64px 10px 16px;
+  }
+
+  .menu-preview-layout {
+    grid-template-rows: minmax(0, 34dvh) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 34vh) minmax(0, 1fr);
+  }
+
+  .menu-preview-body {
+    padding: 8px 14px 4px;
+  }
+
+  .menu-preview-title {
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+
+  .menu-preview-text {
+    line-height: 1.45;
+  }
+
+  .menu-preview-order {
+    margin-top: 6px;
+  }
+
+  .menu-preview-controls {
+    padding: 8px 14px 10px;
   }
 
   .container {
