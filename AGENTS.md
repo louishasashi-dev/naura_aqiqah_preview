@@ -4,23 +4,33 @@
 
 Aturan ini berlaku untuk semua pekerjaan, revisi, dan perbaikan di proyek ini.
 
-### Responsif wajib
+### AUDIT PENUH (default)
 
-- Kerjakan mobile dan tablet bersamaan dengan desktop; belum selesai jika baru benar di desktop.
-- Uji penuh hanya section yang diubah, di viewport berikut:
+- Bagian yang diubah diuji di:
   - `360x640`
   - `390x844`
+  - `412x915`
   - `768x1024`
+  - `820x1180`
+  - `1024x768`
   - `1280x800`
+  - `1920x1080`
   - landscape `844x390`
-- Kondisi tambahan cukup di `360x640` dan `768x1024`:
+- Kondisi:
   - teks 130%
   - font dasar 20px
+  - Google Fonts diblokir
+  - cache kosong
+  - gambar lambat
   - resize dan rotasi
-- Regresi section lain cukup smoke test sekali: muat, console, 404, overflow.
-- Jangan jalankan script audit lama kecuali section-nya berubah.
-- Timeout 15 detik per kasus. Total maksimal 10 menit. Jika terlampaui, berhenti dan laporkan yang belum diuji.
-- Satu kasus gagal diulang maksimal sekali.
+  - emulasi sentuh
+- Semua card, slide, dan popup yang terdampak diperiksa.
+- Regresi semua section lain.
+- Tiap kasus punya timeout. Satu kasus gagal diulang maksimal sekali. Tidak ada batas total waktu.
+- Tutup browser context setelah tiap kasus.
+- Tampilkan progres.
+- Jika internet terputus atau script usang, bedakan dari bug website.
+- Laporkan `lolos`, `gagal`, atau `belum diuji` dan yang perlu dicek di perangkat asli.
 - Periksa hal berikut:
   - tidak ada overflow horizontal
   - tidak ada tumpang tindih
@@ -31,21 +41,19 @@ Aturan ini berlaku untuk semua pekerjaan, revisi, dan perbaikan di proyek ini.
   - ikon popup berada di tengah
   - scroll halaman tidak berubah
   - area sentuh minimal 44px
+- Error console harus 0.
+- Lihat screenshot jika mampu; jika tidak, nyatakan jelas bahwa screenshot tidak dilihat.
+- Jangan klaim sudah diuji jika belum.
+- Jangan commit tanpa diminta.
+
+### Implementasi wajib
+
 - Jangan mengunci tinggi konten teks.
 - Hati-hati dengan `overflow:hidden` dan posisi `absolute`.
 - Gunakan `dvh` dengan fallback `vh` dan `safe-area`.
 - Perbarui `?v=` pada CSS dan JS jika file berubah.
 - Nama file aset harus sama persis dengan huruf besar/kecil yang ada di filesystem.
 
-### Verifikasi dan laporan
+### Aturan teks dari user
 
-- Cek regresi section lain.
-- Error console harus 0.
-- Lihat screenshot jika mampu; jika tidak, nyatakan jelas bahwa screenshot tidak dilihat.
-- Jika ada yang gagal, perbaiki lalu uji ulang sebelum melapor.
-- Laporan harus memuat:
-  - file dan baris yang diubah
-  - tabel hasil per viewport dengan status `lolos`, `gagal`, atau `belum diuji`
-  - hal yang perlu dicek di perangkat asli
-- Jangan klaim sudah diuji jika belum.
-- Jangan commit tanpa diminta.
+Wajib: setiap teks dari user untuk dimasukkan ke web, jarak antarbagian cukup 1 baris kosong, walaupun teks sumbernya memakai 2 baris kosong atau lebih. Jangan menambah jarak ganda lewat br, margin, atau white-space. Hapus baris kosong di awal dan akhir. Isi, urutan, dan susunan daftar tidak diubah.

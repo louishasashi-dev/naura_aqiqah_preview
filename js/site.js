@@ -487,10 +487,8 @@
       return reviewLinks[reviewerKey(card)] || "";
     }
 
-    function photoHint(count) {
-      return count > 1
-        ? "Ketuk untuk lihat " + count + " foto & ulasan"
-        : "Ketuk foto untuk baca ulasan lengkap";
+    function photoHint() {
+      return "Klik gambar di atas & baca ulasan";
     }
 
     function addControls(card) {
@@ -508,7 +506,7 @@
       if (photosArea && !card.querySelector(".review-photo-hint")) {
         var hint = document.createElement("p");
         hint.className = "review-photo-hint";
-        hint.textContent = "Perbesar gambar & baca ulasan";
+        hint.textContent = photoHint();
         photosArea.insertAdjacentElement("afterend", hint);
       }
       if (card && !card.querySelector(".review-map-link")) {
@@ -521,7 +519,6 @@
         if (hintEl) hintEl.insertAdjacentElement("afterend", map);
       }
       if (photosArea && !card.querySelector(".review-photo-tap")) {
-        var count = photosArea.querySelectorAll("a").length;
         var firstImg = photosArea.querySelector("img");
         var tap = document.createElement("button");
         var frame = document.createElement("span");
@@ -537,7 +534,7 @@
         img.decoding = "async";
         frame.appendChild(img);
         mobileHint.className = "review-photo-hint-mobile";
-        mobileHint.textContent = photoHint(count);
+        mobileHint.textContent = photoHint();
         tap.appendChild(frame);
         tap.appendChild(mobileHint);
         photosArea.insertAdjacentElement("afterend", tap);
@@ -571,7 +568,7 @@
           var count = photosArea.querySelectorAll("a").length;
           photosArea.dataset.count = String(count);
           var tapHint = card.querySelector(".review-photo-hint-mobile");
-          if (tapHint) tapHint.textContent = photoHint(count);
+          if (tapHint) tapHint.textContent = photoHint();
         }
         if (text && more) more.hidden = !isClamped(text);
         if (map && href) map.href = href;
@@ -927,6 +924,58 @@
     return { refresh: function () { rebuild(true); } };
   }
 
+  function normalizeHeadingKey(value) {
+    return String(value || "").replace(/[:\s]/g, "").toLowerCase();
+  }
+
+  function previewTextValue(data) {
+    var titleKey = normalizeHeadingKey(data.title);
+    var lines = String(data.text || "").split("\n").filter(function (line) {
+      if (!line.trim()) return true;
+      return normalizeHeadingKey(line) !== titleKey;
+    });
+    while (lines.length && !lines[0].trim()) lines.shift();
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    return lines.join("\n");
+  }
+
+  function renderPreviewText(container, value) {
+    container.textContent = "";
+    var paragraph = [];
+    var list = null;
+    function flushParagraph() {
+      if (!paragraph.length) return;
+      var element = document.createElement("p");
+      element.textContent = paragraph.join("\n");
+      container.appendChild(element);
+      paragraph = [];
+    }
+    function flushList() {
+      if (!list) return;
+      container.appendChild(list);
+      list = null;
+    }
+    value.split("\n").forEach(function (line) {
+      var bullet = line.match(/^\s*\*\s?(.*)$/);
+      if (bullet) {
+        flushParagraph();
+        if (!list) list = document.createElement("ul");
+        var item = document.createElement("li");
+        item.textContent = bullet[1];
+        list.appendChild(item);
+        return;
+      }
+      flushList();
+      if (!line.trim()) {
+        flushParagraph();
+        return;
+      }
+      paragraph.push(line);
+    });
+    flushList();
+    flushParagraph();
+  }
+
   function setupMenuPreview(root) {
     var noop = function () {};
     if (!root) return { refresh: noop };
@@ -943,6 +992,7 @@
     var previewTitle = dialog.querySelector(".menu-preview-title");
     var previewText = dialog.querySelector(".menu-preview-text");
     var orderButton = dialog.querySelector(".menu-preview-order");
+    var scroller = dialog.querySelector(".menu-preview-layout");
     var index = 0;
     var lastTrigger = null;
     var swipe = null;
@@ -956,14 +1006,24 @@
       if (!source) return;
       var key = buttons[index].getAttribute("data-preview") || "";
       var data = (window.NAURA_MENU_PREVIEWS || {})[key] || { title: "", text: "" };
+      var text = previewTextValue(data);
+      var hasText = !!text;
       var label = data.title.replace(/:$/, "");
+      dialog.classList.toggle("menu-preview-image-only", !hasText);
       image.src = source.getAttribute("src");
       image.alt = "";
-      previewTitle.textContent = data.title;
-      previewText.textContent = data.text;
-      orderButton.textContent = "Pesan " + label;
-      orderButton.href = "https://api.whatsapp.com/send/?phone=628176656999&text=" +
-        encodeURIComponent("Saya pesan " + label) + "&type=phone_number&app_absent=0";
+      previewTitle.textContent = hasText ? data.title : "";
+      renderPreviewText(previewText, text);
+      if (scroller) scroller.scrollTop = 0;
+      if (hasText) {
+        orderButton.textContent = "Pesan Paket Ini";
+        orderButton.setAttribute("aria-label", "Pesan Paket Ini: " + label);
+        orderButton.href = "https://api.whatsapp.com/send/?phone=628176656999&text=" +
+          encodeURIComponent("Saya pesan " + label) + "&type=phone_number&app_absent=0";
+      } else {
+        orderButton.removeAttribute("href");
+        orderButton.removeAttribute("aria-label");
+      }
       indicator.textContent = pad(index + 1) + " / " + pad(buttons.length);
       prevButton.disabled = index === 0;
       nextButton.disabled = index === buttons.length - 1;
