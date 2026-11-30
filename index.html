@@ -12,9 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
     <title>Naura Aqiqah &amp; Catering — Ahlinya Aqiqah Kambing Jantan</title>
-    <link rel="stylesheet" href="css/style.css?v=20261129t">
-    <script src="js/assets.js?v=20261129t" defer></script>
-    <script src="js/site.js?v=20261129t" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=20261130b">
+    <script src="js/assets.js?v=20261130b" defer></script>
+    <script src="js/site.js?v=20261130b" defer></script>
 </head>
 
 <body>
@@ -46,7 +46,7 @@
     </header>
 
     <main id="main">
-        <section class="hero section-pattern" aria-labelledby="hero-title">
+        <section class="hero" aria-labelledby="hero-title">
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <span class="eyebrow"><span class="eyebrow-icon" aria-hidden="true">✓</span> Layanan Aqiqah Syar'i
@@ -54,11 +54,6 @@
                     <h1 id="hero-title">Ahlinya Aqiqah <span>Kambing Jantan</span></h1>
                     <p class="hero-lead">Naura Aqiqah siap membantu Ayah Bunda melaksanakan aqiqah sesuai syariat,
                         halal, praktis, cepat, &amp; berkah.</p>
-                    <!-- <ul class="hero-points" aria-label="Keunggulan layanan">
-                        <li><span aria-hidden="true">✓</span> Mudah</li>
-                        <li><span aria-hidden="true">⚡</span> Cepat</li>
-                        <li><span aria-hidden="true">♥</span> Berkah</li>
-                    </ul> -->
                     <p class="hero-note">Nikmati kemudahan aqiqah dengan layanan terbaik yang menjamin kehalalan,
                         kebersihan, dan cita rasa lezat istimewa.</p>
                     <div class="button-row">
@@ -71,19 +66,19 @@
                         <li>Kambing Jantan Sesuai Syar'i</li>
                         <li>Melayani Se-Jabodetabek*</li>
                     </ul>
+                    <div class="hero-proof">
+                        <div class="hero-badge">
+                            <span class="badge-check" aria-hidden="true">✓</span>
+                            <span><strong>Tersertifikasi</strong><small>Halal MUI &amp; Juleha</small></span>
+                        </div>
+                        <div class="hero-mini">
+                            <span class="badge-check" aria-hidden="true">✓</span>
+                            <span><strong>Spesialis Kambing Jantan</strong><small>Sejak 2013</small></span>
+                        </div>
+                    </div>
                 </div>
                 <div class="hero-visual">
-                    <div class="hero-orbit orbit-one" aria-hidden="true"></div>
-                    <div class="hero-orbit orbit-two" aria-hidden="true"></div>
                     <div class="hero-photo asset-slot" data-asset="hero"></div>
-                    <div class="hero-mascot asset-slot" data-asset="mascot"></div>
-                    <div class="hero-badge">
-                        <span class="badge-check" aria-hidden="true">✓</span>
-                        <span><strong>Tersertifikasi</strong><small>Halal MUI &amp; Juleha</small></span>
-                    </div>
-                    <div class="hero-mini">
-                        <strong>Spesialis Kambing Jantan</strong><small>Sejak 2013</small>
-                    </div>
                 </div>
             </div>
         </section>
@@ -211,11 +206,125 @@
             </div>
         </section>
 
-        <section class="section section-plain" id="masakan" aria-labelledby="menu-title">
+        <section class="section section-plain" id="masakan" aria-labelledby="menu-olahan-title">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="eyebrow">Cita Rasa Istimewa</span>
+                    <h2 id="menu-olahan-title">Menu Pilihan Olahan Kambing</h2>
+                </div>
+                <div class="menu-group" aria-labelledby="olahan-daging-title">
+                    <h3 class="menu-group-title" id="olahan-daging-title">Olahan Daging</h3>
+                    <div class="doc-carousel daging-carousel" data-carousel="olahan-daging" aria-roledescription="carousel"
+                        aria-label="Olahan daging kambing Naura Aqiqah">
+                        <div class="doc-viewport daging-viewport">
+                            <div class="doc-track daging-track">
+                                <article class="doc-card menu-card daging-card">
+                                    <button class="menu-card-open" type="button" data-preview="olahan-rendang"
+                                        aria-haspopup="dialog" aria-label="Lihat rendang kambing">
+                                        <span class="menu-photo asset-slot" data-asset="olahanRendang"></span>
+                                        <span class="menu-card-title">rendang kambing</span>
+                                        <span class="menu-card-hint">klik untuk melihat detail</span>
+                                    </button>
+                                </article>
+                                <article class="doc-card menu-card daging-card">
+                                    <button class="menu-card-open" type="button" data-preview="olahan-sate"
+                                        aria-haspopup="dialog" aria-label="Lihat sate kambing">
+                                        <span class="menu-photo asset-slot" data-asset="olahanSate"></span>
+                                        <span class="menu-card-title">sate kambing</span>
+                                        <span class="menu-card-hint">klik untuk melihat detail</span>
+                                    </button>
+                                </article>
+                                <article class="doc-card menu-card daging-card">
+                                    <button class="menu-card-open" type="button" data-preview="olahan-semur"
+                                        aria-haspopup="dialog" aria-label="Lihat semur kambing">
+                                        <span class="menu-photo asset-slot" data-asset="olahanSemur"></span>
+                                        <span class="menu-card-title">semur kambing</span>
+                                        <span class="menu-card-hint">klik untuk melihat detail</span>
+                                    </button>
+                                </article>
+                                <article class="doc-card menu-card daging-card">
+                                    <button class="menu-card-open" type="button" data-preview="olahan-teriyaki"
+                                        aria-haspopup="dialog" aria-label="Lihat teriyaki kambing">
+                                        <span class="menu-photo asset-slot" data-asset="olahanTeriyaki"></span>
+                                        <span class="menu-card-title">teriyaki kambing</span>
+                                        <span class="menu-card-hint">klik untuk melihat detail</span>
+                                    </button>
+                                </article>
+                            </div>
+                        </div>
+                        <div class="doc-controls daging-controls">
+                            <button class="doc-control daging-prev" type="button" aria-label="Olahan daging sebelumnya">‹</button>
+                            <div class="doc-counter daging-counter" aria-live="polite">01 / 04</div>
+                            <button class="doc-control daging-next" type="button" aria-label="Olahan daging berikutnya">›</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-group" aria-labelledby="olahan-tulang-title">
+                    <h3 class="menu-group-title" id="olahan-tulang-title">Olahan Tulang</h3>
+                    <div class="menu-grid tulang-grid">
+                        <article class="menu-card tulang-card">
+                            <button class="menu-card-open" type="button" data-preview="olahan-sop"
+                                aria-haspopup="dialog" aria-label="Lihat sop kambing">
+                                <span class="menu-photo asset-slot" data-asset="olahanSop"></span>
+                                <span class="menu-card-title">sop kambing</span>
+                                <span class="menu-card-hint">klik untuk melihat detail</span>
+                            </button>
+                        </article>
+                        <article class="menu-card tulang-card">
+                            <button class="menu-card-open" type="button" data-preview="olahan-gulai"
+                                aria-haspopup="dialog" aria-label="Lihat gulai kambing">
+                                <span class="menu-photo asset-slot" data-asset="olahanGulai"></span>
+                                <span class="menu-card-title">gulai kambing</span>
+                                <span class="menu-card-hint">klik untuk melihat detail</span>
+                            </button>
+                        </article>
+                        <article class="menu-card tulang-card">
+                            <button class="menu-card-open" type="button" data-preview="olahan-tongseng"
+                                aria-haspopup="dialog" aria-label="Lihat tongseng kambing">
+                                <span class="menu-photo asset-slot" data-asset="olahanTongseng"></span>
+                                <span class="menu-card-title">tongseng kambing</span>
+                                <span class="menu-card-hint">klik untuk melihat detail</span>
+                            </button>
+                        </article>
+                    </div>
+                </div>
+                <dialog class="menu-preview-dialog" id="menu-olahan-dialog" aria-labelledby="menu-olahan-dialog-heading">
+                    <button class="menu-preview-close" type="button" aria-label="Tutup preview menu masakan">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" focusable="false">
+                            <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <div class="menu-preview-head">
+                        <h2 id="menu-olahan-dialog-heading">MENU OLAHAN KAMBING</h2>
+                        <div class="menu-preview-indicator" aria-live="polite">01 / 07</div>
+                    </div>
+                    <div class="menu-preview-layout">
+                        <div class="menu-preview-stage">
+                            <img class="menu-preview-image" alt="" draggable="false">
+                        </div>
+                        <div class="menu-preview-body">
+                            <h3 class="menu-preview-title"></h3>
+                            <div class="menu-preview-text" tabindex="0"></div>
+                            <a class="btn btn-primary menu-preview-order" target="_blank" rel="noopener">Pesan Paket
+                                Ini</a>
+                        </div>
+                    </div>
+                    <div class="menu-preview-controls">
+                        <button class="menu-preview-nav menu-preview-prev" type="button" disabled
+                            aria-label="Menu masakan sebelumnya">‹</button>
+                        <button class="menu-preview-nav menu-preview-next" type="button"
+                            aria-label="Menu masakan berikutnya">›</button>
+                    </div>
+                </dialog>
+            </div>
+        </section>
+
+        <section class="section section-plain" id="menu-paket-lama" aria-labelledby="menu-lama-title">
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">Cita Rasa Istimewa</span>
-                    <h2 id="menu-title">Masakan Aqiqah Pilihan Ayah Bunda</h2>
+                    <h2 id="menu-lama-title">Masakan Aqiqah Pilihan Ayah Bunda</h2>
                     <p>Masakan Naura memiliki cita rasa spesial di hati Ayah Bunda pelanggan Naura Aqiqah. Bukan hanya
                         itu, penyajian dengan sentuhan khusus kami sajikan di setiap box hidangan.</p>
                 </div>
@@ -229,8 +338,8 @@
                         </button>
                     </article>
                     <article class="menu-card">
-                        <button class="menu-card-open" type="button" data-preview="menu-exclusive" aria-haspopup="dialog"
-                            aria-label="Lihat detail paket 2">
+                        <button class="menu-card-open" type="button" data-preview="menu-exclusive"
+                            aria-haspopup="dialog" aria-label="Lihat detail paket 2">
                             <span class="menu-photo asset-slot" data-asset="menu2"></span>
                             <span class="menu-card-title">Paket Exclusive (Nasi Box dan dg Kambing Jantan)</span>
                             <span class="menu-card-hint">klik untuk melihat detail</span>
@@ -255,7 +364,8 @@
                         <div class="menu-preview-body">
                             <h3 class="menu-preview-title"></h3>
                             <div class="menu-preview-text" tabindex="0"></div>
-                            <a class="btn btn-primary menu-preview-order" target="_blank" rel="noopener">Pesan Paket Ini</a>
+                            <a class="btn btn-primary menu-preview-order" target="_blank" rel="noopener">Pesan Paket
+                                Ini</a>
                         </div>
                     </div>
                     <div class="menu-preview-controls">
@@ -282,8 +392,8 @@
                                 <button class="menu-price-photo" type="button" data-preview="price-cover"
                                     aria-haspopup="dialog" aria-label="Lihat detail sampul daftar menu dan harga">
                                     <span class="menu-price-media"><img
-                                            src="assets/img/menu_dan_boneka/revisi-baru/sampul_atau_foto%20awal.jpeg" alt=""
-                                            loading="lazy" decoding="async" draggable="false"></span>
+                                            src="assets/img/menu_dan_boneka/revisi-baru/sampul_atau_foto%20awal.jpeg"
+                                            alt="" loading="lazy" decoding="async" draggable="false"></span>
                                     <span class="menu-price-hint">klik untuk melihat detail</span>
                                 </button>
                             </article>
@@ -303,7 +413,8 @@
                                     <span class="menu-price-media"><img
                                             src="assets/img/menu_dan_boneka/revisi-baru/pricelist_kambing_dan_masak.jpeg"
                                             alt="" loading="lazy" decoding="async" draggable="false"></span>
-                                    <span class="menu-price-title">Paket Kambing dan Biaya Masak (Dengan Kambing Jantan)</span>
+                                    <span class="menu-price-title">Paket Kambing dan Biaya Masak (Dengan Kambing
+                                        Jantan)</span>
                                     <span class="menu-price-hint">klik untuk melihat detail</span>
                                 </button>
                             </article>
@@ -311,8 +422,8 @@
                                 <button class="menu-price-photo" type="button" data-preview="price-hemat"
                                     aria-haspopup="dialog" aria-label="Lihat detail paket 4">
                                     <span class="menu-price-media"><img
-                                            src="assets/img/menu_dan_boneka/revisi-baru/pricelist_pakethemat.jpeg" alt=""
-                                            loading="lazy" decoding="async" draggable="false"></span>
+                                            src="assets/img/menu_dan_boneka/revisi-baru/pricelist_pakethemat.jpeg"
+                                            alt="" loading="lazy" decoding="async" draggable="false"></span>
                                     <span class="menu-price-title">Paket Hemat (Nasi Box dan dg Kambing Jantan)</span>
                                     <span class="menu-price-hint">klik untuk melihat detail</span>
                                 </button>
@@ -321,9 +432,10 @@
                                 <button class="menu-price-photo" type="button" data-preview="price-exclusive"
                                     aria-haspopup="dialog" aria-label="Lihat detail paket 5">
                                     <span class="menu-price-media"><img
-                                            src="assets/img/menu_dan_boneka/revisi-baru/pricelist-paketexclusive.jpeg" alt=""
-                                            loading="lazy" decoding="async" draggable="false"></span>
-                                    <span class="menu-price-title">Paket Exclusive (Nasi Box dan dg Kambing Jantan)</span>
+                                            src="assets/img/menu_dan_boneka/revisi-baru/pricelist-paketexclusive.jpeg"
+                                            alt="" loading="lazy" decoding="async" draggable="false"></span>
+                                    <span class="menu-price-title">Paket Exclusive (Nasi Box dan dg Kambing
+                                        Jantan)</span>
                                     <span class="menu-price-hint">klik untuk melihat detail</span>
                                 </button>
                             </article>
@@ -336,7 +448,8 @@
                         <button class="doc-control menu-price-next" type="button"
                             aria-label="Menu dan harga berikutnya"><span aria-hidden="true">→</span></button>
                     </div>
-                    <dialog class="menu-preview-dialog" id="menu-price-dialog" aria-labelledby="menu-price-preview-heading">
+                    <dialog class="menu-preview-dialog" id="menu-price-dialog"
+                        aria-labelledby="menu-price-preview-heading">
                         <button class="menu-preview-close" type="button" aria-label="Tutup preview menu dan harga">
                             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" focusable="false">
                                 <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"
@@ -354,7 +467,8 @@
                             <div class="menu-preview-body">
                                 <h3 class="menu-preview-title"></h3>
                                 <div class="menu-preview-text" tabindex="0"></div>
-                                <a class="btn btn-primary menu-preview-order" target="_blank" rel="noopener">Pesan Paket Ini</a>
+                                <a class="btn btn-primary menu-preview-order" target="_blank" rel="noopener">Pesan Paket
+                                    Ini</a>
                             </div>
                         </div>
                         <div class="menu-preview-controls">
@@ -441,15 +555,17 @@
                                 <div class="yt-body"><span class="yt-meta">17 Agustus 2026</span>
                                     <h3>Direkomendasikan langsung oleh kerabat, Testimoni Jujur Kak Kiki: Aqiqah untuk
                                         Arkananta Deandra! ✨</h3>
-                                    <p class="yt-desc">Berawal dari rekomendasi teman &amp; rasa yang sudah terbukti enak
+                                    <p class="yt-desc">Berawal dari rekomendasi teman &amp; rasa yang sudah terbukti
+                                        enak
                                         dari tetangga, Kak Kiki di Cengkareng akhirnya mempercayakan ibadah aqiqah buah
                                         hatinya kepada Naura Aqiqah! 🐐✨<br>Katanya, harga segitu worth it banget dan
                                         rasa olahannya mantap!<br>Terima kasih Kak Kiki &amp; keluarga sudah
                                         mempercayakan Naura Aqiqah.<br>📌 Naura Aqiqah - Ahlinya Kambing
                                         Jantan!<br>📲 Hubungi kami untuk info &amp; pemesanan aqiqah praktis, syar'i,
                                         dan lezat.<br>#aqiqahjakarta #aqiqah #aqiqahonline #aqiqahberkah
-                                        #aqiqahcengkareng                                    </p>
-                                    <span class="yt-more-row"><button class="yt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                        #aqiqahcengkareng </p>
+                                    <span class="yt-more-row"><button class="yt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
                                     <a class="btn btn-primary yt-link"
                                         href="https://youtu.be/1C1w15u78fM?si=e50d8BydlfvJm2w4" target="_blank"
                                         rel="noopener">Tonton di YouTube</a>
@@ -463,7 +579,8 @@
                                 <div class="yt-body"><span class="yt-meta">28 Mei 2024</span>
                                     <h3>Kesan Memilih Naura Aqiqah</h3>
                                     <p class="yt-desc"></p>
-                                    <span class="yt-more-row"><button class="yt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <span class="yt-more-row"><button class="yt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
                                     <a class="btn btn-primary yt-link"
                                         href="https://youtu.be/l3v5TdCkG5w?si=7hvphKDWUQobgh8s" target="_blank"
                                         rel="noopener">Tonton di YouTube</a>
@@ -477,7 +594,8 @@
                                 <div class="yt-body"><span class="yt-meta">28 Mei 2024</span>
                                     <h3>Pilih Naura Aqiqah</h3>
                                     <p class="yt-desc"></p>
-                                    <span class="yt-more-row"><button class="yt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <span class="yt-more-row"><button class="yt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
                                     <a class="btn btn-primary yt-link"
                                         href="https://youtu.be/slFoTFV_wFA?si=qtqiRvaTrIsVRShk" target="_blank"
                                         rel="noopener">Tonton di YouTube</a>
@@ -494,15 +612,18 @@
                                     <p class="yt-desc">Alhamdulillah, amanah penyaluran nasi box Aqiqah dari Ayah &amp;
                                         Bunda untuk si kecil ARSYANJUNO KURNIAWAN telah ditunaikan dengan lancar ke
                                         Panti Asuhan.<br>Melihat senyum bahagia adik-adik di panti asuhan menjadi
-                                        kebahagiaan tersendiri bagi kami. Terima kasih kepada Ayah &amp; Bunda yang telah
-                                        mempercayakan momen spesial ini bersama Naura Aqiqah.<br>Semoga setiap kotak yang
+                                        kebahagiaan tersendiri bagi kami. Terima kasih kepada Ayah &amp; Bunda yang
+                                        telah
+                                        mempercayakan momen spesial ini bersama Naura Aqiqah.<br>Semoga setiap kotak
+                                        yang
                                         dibagikan menjadi wasilah gugurnya dosa, pelipat ganda pahala, dan semoga si
                                         kecil tumbuh menjadi anak yang saleh/saleha, berbakti kepada orang tua, serta
                                         bermanfaat bagi sesama. Aamiin ya Rabbal 'Alamin. 🤲 tracking<br>👉 Mau aqiqah
                                         praktis, syar'i, dan langsung disalurkan ke yang membutuhkan? Hubungi Naura
                                         Aqiqah sekarang ya!<br>#NauraAqiqah #AqiqahPraktis #BerbagiBerkah
-                                        #AqiqahPantiAsuhan #PaketAqiqahTangerang<br>#SedekahNasiBox                                    </p>
-                                    <span class="yt-more-row"><button class="yt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                        #AqiqahPantiAsuhan #PaketAqiqahTangerang<br>#SedekahNasiBox </p>
+                                    <span class="yt-more-row"><button class="yt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
                                     <a class="btn btn-primary yt-link"
                                         href="https://youtu.be/_N0mNsan8gc?si=_nurqTM3xpHDYcV-" target="_blank"
                                         rel="noopener">Tonton di YouTube</a>
@@ -516,7 +637,8 @@
                                 </div>
                                 <div class="yt-body"><span class="yt-meta">9 November 2026</span>
                                     <h3>Rekomendasi dari tetangga emang nggak pernah salah! 😍 Masyaallah</h3>
-                                    <p class="yt-desc">Rekomendasi dari tetangga emang nggak pernah salah! 😍 Masyaallah,
+                                    <p class="yt-desc">Rekomendasi dari tetangga emang nggak pernah salah! 😍
+                                        Masyaallah,
                                         terima kasih Ibu Sinta atas kepercayaannya pada Naura Akikah.<br>Berawal dari
                                         rekomendasi tetangga (Kakak Putri), Ibu Sinta mempercayakan kebutuhan aqiqahnya
                                         di Naura Akikah. Mulai dari pelayanan chat yang ramah, pengiriman yang tepat
@@ -524,8 +646,9 @@
                                         kantong! 🐐🎁<br>Mau aqiqah praktis, amanah, dan terpercaya seperti Ibu Sinta?
                                         Yuk, konsultasikan kebutuhan aqiqah buah hati tercinta bersama Naura Akikah
                                         sekarang juga!<br>#NauraAkikah #TestimoniNauraAkikah #AqiqahPraktis
-                                        #AqiqahAnak #JasaAqiqahTerpercaya                                    </p>
-                                    <span class="yt-more-row"><button class="yt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                        #AqiqahAnak #JasaAqiqahTerpercaya </p>
+                                    <span class="yt-more-row"><button class="yt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
                                     <a class="btn btn-primary yt-link"
                                         href="https://youtu.be/MS64Loz005I?si=_ba8my6Ocy_h9w9j" target="_blank"
                                         rel="noopener">Tonton di YouTube</a>
@@ -546,8 +669,9 @@
                                         Indonesia (Cabang Graha Raya). Semoga berkah dan bermanfaat bagi adik-adik di
                                         sana.<br>Butuh jasa aqiqah yang praktis, enak, dan tidak bau prengus? Hubungi
                                         Naura Aqiqah sekarang!<br>#nauraaqiqah #aqiqahpantiasuhan #aqiqahpraktis
-                                        #berbagiberkah #newborn                                    </p>
-                                    <span class="yt-more-row"><button class="yt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                        #berbagiberkah #newborn </p>
+                                    <span class="yt-more-row"><button class="yt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
                                     <a class="btn btn-primary yt-link"
                                         href="https://youtu.be/ybK7SSQ5jLw?si=EVw6t1KWFHvl6yGQ" target="_blank"
                                         rel="noopener">Tonton di YouTube</a>
@@ -556,11 +680,11 @@
                         </div>
                     </div>
                     <div class="yt-controls">
-                        <button class="yt-control yt-prev" type="button"
-                            aria-label="Video sebelumnya"><span aria-hidden="true">←</span></button>
+                        <button class="yt-control yt-prev" type="button" aria-label="Video sebelumnya"><span
+                                aria-hidden="true">←</span></button>
                         <div class="yt-counter" aria-live="polite">01 / 06</div>
-                        <button class="yt-control yt-next" type="button"
-                            aria-label="Video berikutnya"><span aria-hidden="true">→</span></button>
+                        <button class="yt-control yt-next" type="button" aria-label="Video berikutnya"><span
+                                aria-hidden="true">→</span></button>
                     </div>
                 </div>
                 <dialog class="yt-dialog" id="yt-detail-dialog" aria-labelledby="yt-dialog-title">
@@ -590,147 +714,280 @@
                         <div class="tt-track">
                             <article class="tt-card">
                                 <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_01.png"
-                                        alt="Dokumentasi video TikTok Naura 01" loading="lazy" decoding="async">
+                                    <img src="assets/img/tiktok/scene_01.png" alt="Dokumentasi video TikTok Naura 01"
+                                        loading="lazy" decoding="async">
                                 </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-08-03"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">Ternyata ada lho paket Aqiqah Exclusive dengan Kambing Jantan yang sudah free ongkir dan lengkap banget di Naura Aqiqah &amp; Catering! ✨<br>Mulai dari Rp 2 jutaan, Ayah &amp; Bunda sudah bisa dapatkan paket aqiqah praktis dengan packaging eksklusif yang sudah termasuk:<br>Free kartu ucapan berisi nama &amp; foto si buah hati<br>Risalah Aqiqah<br>Pilihan Paket Hemat &amp; Exclusive (lengkap dengan sate, gulai/tongseng, nasi putih, kerupuk, buah, hingga souvenir cantik seperti mug foto dan boneka domba!)<br>Mau pesan kambing mentah + masak atau paket nasi box juga ada loh!<br>Soal rasa nggak perlu diragukan lagi: dagingnya empuk, bumbunya meresap pas, nggak alot, dan sama sekali nggak bau perengus! 🐐💯<br>Yuk, wujudkan acara aqiqah buah hati tercinta dengan mudah bersama Naura Aqiqah!<br>📍 Alamat Cabang Kami:</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7669849966705118485?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
-                                </div>
-                            </article>
-                            <article class="tt-card">
-                                <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_02.png"
-                                        alt="Dokumentasi video TikTok Naura 02" loading="lazy" decoding="async">
-                                </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-08-03"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">Persiapan orderan paket aqiqah siap dikirim ke rumah Ayah &amp; Bunda! ✨<br>Di Naura Aqiqah &amp; Catering, setiap pesanan disiapkan dengan penuh ketelitian, higienis, dan pastinya menggunakan kambing jantan pilihan yang sesuai syariat. Nggak perlu repot masak sendiri, tinggal terima beres!<br>🎁 Keunggulan Naura Aqiqah:<br>Menu lengkap (Nasi putih, sate, gulai/tongseng, kerupuk, buah, alat makan, dan suvenir cantik)<br>Lebih dari 13 tahun dipercaya melayani keluarga Indonesia<br>Banyak pilihan paket hemat dan exclusive sesuai kebutuhan<br>📍 Kunjungi Cabang Kami:<br>Tangerang: The Cluster Neroktog Pinang, Jl. Kavling DPR RI Blok C No. 110, Neroktog, Pinang, Kota Tangerang.<br>Jakarta Barat: Jl. Kapuk Raya Gg. Kali Pasir Rt.004 Rw.011 No.38</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7669845645250792725?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
-                                </div>
-                            </article>
-                            <article class="tt-card">
-                                <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_03.png"
-                                        alt="Dokumentasi video TikTok Naura 03" loading="lazy" decoding="async">
-                                </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-08-03"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">Bingung nyari layanan aqiqah terpercaya yang anti ribet di Tangerang? Percayakan pada Naura Aqiqah yang sudah berpengalaman lebih dari 13 tahun! 🐐💖<br>✅ Dijamin enak, higienis, dan sesuai syariat.<br>✅ Lengkap dengan nasi box, sate, gulai/tongseng, kerupuk, buah, hingga souvenir cantik!<br>✅ Harga ramah di kantong mulai dari 2 jutaan aja.<br>Yuk, wujudkan aqiqah si buah hati dengan mudah bersama Naura Aqiqah!<br>📲 Hubungi WhatsApp kami sekarang: 0817-6656-999<br>Instagram: @nauraaqiqah<br>#aqiqahtangerang #nauraaqiqah #aqiqahjakarta #jasaaqiqah #aqiqahanak</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7669842957469601044?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-08-03"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">Ternyata ada lho paket Aqiqah Exclusive dengan Kambing Jantan
+                                        yang sudah free ongkir dan lengkap banget di Naura Aqiqah &amp; Catering!
+                                        ✨<br>Mulai dari Rp 2 jutaan, Ayah &amp; Bunda sudah bisa dapatkan paket aqiqah
+                                        praktis dengan packaging eksklusif yang sudah termasuk:<br>Free kartu ucapan
+                                        berisi nama &amp; foto si buah hati<br>Risalah Aqiqah<br>Pilihan Paket Hemat
+                                        &amp; Exclusive (lengkap dengan sate, gulai/tongseng, nasi putih, kerupuk, buah,
+                                        hingga souvenir cantik seperti mug foto dan boneka domba!)<br>Mau pesan kambing
+                                        mentah + masak atau paket nasi box juga ada loh!<br>Soal rasa nggak perlu
+                                        diragukan lagi: dagingnya empuk, bumbunya meresap pas, nggak alot, dan sama
+                                        sekali nggak bau perengus! 🐐💯<br>Yuk, wujudkan acara aqiqah buah hati tercinta
+                                        dengan mudah bersama Naura Aqiqah!<br>📍 Alamat Cabang Kami:</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7669849966705118485?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
                                 </div>
                             </article>
                             <article class="tt-card">
                                 <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_04.png"
-                                        alt="Dokumentasi video TikTok Naura 04" loading="lazy" decoding="async">
+                                    <img src="assets/img/tiktok/scene_02.png" alt="Dokumentasi video TikTok Naura 02"
+                                        loading="lazy" decoding="async">
                                 </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-11-08"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">Bingung nyari jasa aqiqah yang praktis, enak, dan terpercaya? Nggak usah pusing mikirin kambingnya, karena di Naura Aqiqah &amp; Catering semuanya sudah siap saji dalam bentuk sate dan gulai yang lezat! 🍽️<br>Tersedia berbagai pilihan paket:<br>Paket Hemat<br>Paket Eksklusif<br>🎁 Spesial Gebyar Milad ke-14 (Periode November 2026): Dapatkan promo menarik serta ekstra souvenir spesial untuk setiap pemesanan!<br>Yuk, wujudkan aqiqah buah hati tercinta dengan mudah bersama Naura Aqiqah!<br>#nauraaqiqah #aqiqahkeluarga #paketaqiqah #cateringmurah #GebyarMiladNaura</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7705784360322026772?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
-                                </div>
-                            </article>
-                            <article class="tt-card">
-                                <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_05.png"
-                                        alt="Dokumentasi video TikTok Naura 05" loading="lazy" decoding="async">
-                                </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-06-17"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">Catering Aqiqah Besek Bantu Exclusive #aqiqah #aqiqahtangerang #aqiqahjakarta #boxexclusive #besekbambu</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7652359015556664596?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
-                                </div>
-                            </article>
-                            <article class="tt-card">
-                                <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_06.png"
-                                        alt="Dokumentasi video TikTok Naura 06" loading="lazy" decoding="async">
-                                </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-02-27"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">Day 9 Ramadhan #catering #aqiqah #aqiqahjakarta #aqiqahtangerang #ramadhan</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7611318338064665877?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-08-03"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">Persiapan orderan paket aqiqah siap dikirim ke rumah Ayah &amp;
+                                        Bunda! ✨<br>Di Naura Aqiqah &amp; Catering, setiap pesanan disiapkan dengan
+                                        penuh ketelitian, higienis, dan pastinya menggunakan kambing jantan pilihan yang
+                                        sesuai syariat. Nggak perlu repot masak sendiri, tinggal terima beres!<br>🎁
+                                        Keunggulan Naura Aqiqah:<br>Menu lengkap (Nasi putih, sate, gulai/tongseng,
+                                        kerupuk, buah, alat makan, dan suvenir cantik)<br>Lebih dari 13 tahun dipercaya
+                                        melayani keluarga Indonesia<br>Banyak pilihan paket hemat dan exclusive sesuai
+                                        kebutuhan<br>📍 Kunjungi Cabang Kami:<br>Tangerang: The Cluster Neroktog Pinang,
+                                        Jl. Kavling DPR RI Blok C No. 110, Neroktog, Pinang, Kota Tangerang.<br>Jakarta
+                                        Barat: Jl. Kapuk Raya Gg. Kali Pasir Rt.004 Rw.011 No.38</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7669845645250792725?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
                                 </div>
                             </article>
                             <article class="tt-card">
                                 <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_07.png"
-                                        alt="Dokumentasi video TikTok Naura 07" loading="lazy" decoding="async">
+                                    <img src="assets/img/tiktok/scene_03.png" alt="Dokumentasi video TikTok Naura 03"
+                                        loading="lazy" decoding="async">
                                 </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2025-11-14"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">Terima kasih banyak Kak Miranti Dwi Daralia 🥰<br>Sejak 2018 sampai 2025 tetap percaya aqiqahnya di Naura, rasanya tetap sama, tidak bau kambing dan selalu datang tepat waktu. Testimoni seperti ini yang bikin Naura terus semangat menjaga rasa dan amanah di setiap porsi yang Bunda dan keluarga terima.<br>Buat Bunda yang ingin aqiqah praktis, enak, dan terjamin kehalalannya, yuk serahkan pada Naura Aqiqah.<br>📞 Hubungi kami di 0817 6656 999<br>🌐 Atau langsung pesan lewat: www.nauraaqiqah.com / www.promo.nauraaqiqah.com<br>Yuk, jadikan momen aqiqah si kecil lebih berkesan bersama Naura Aqiqah 💙🐐</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7572219342570409223?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
-                                </div>
-                            </article>
-                            <article class="tt-card">
-                                <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_08.png"
-                                        alt="Dokumentasi video TikTok Naura 08" loading="lazy" decoding="async">
-                                </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2025-11-11"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">Pagi ini tim Naura Aqiqah mengantar paket aqiqah yang diniatkan sebagai sedekah jariyah untuk ananda Alm. Irzha Jumadi (Lampung, 14 Sept 2017 — wafat 15 Apr 2025), anak ke-2 dari Ayah Irdat Jumadi dan Ibu Fitri. Allahummaghfirlahū warhamhū. 🕊️<br>📍 Pengantaran: Jl. Kampung Nelayan RT 05/04 No. 23, Kamal Muara, Penjaringan, Jakarta Utara – semoga hidangan yang diolah dengan standar higienis dan proses sembelih syar&#x27;i ini membawa keberkahan bagi seluruh keluarga dan tetangga yang menikmatinya.<br>Terima kasih banyak kepada keluarga yang telah mempercayakan momen penuh doa ini kepada Naura Aqiqah. Semoga pahala senantiasa mengalir untuk ananda dan menjadi penguat bagi Ayah, Ibu, serta seluruh keluarga. 🤲<br>Ingin melaksanakan aqiqah yang rapi, syar&#x27;i, dan siap kirim?<br>👉 Cek promo di link di bio atau kunjungi www.nauraaqiqah.com</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7570747207327141138?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-08-03"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">Bingung nyari layanan aqiqah terpercaya yang anti ribet di
+                                        Tangerang? Percayakan pada Naura Aqiqah yang sudah berpengalaman lebih dari 13
+                                        tahun! 🐐💖<br>✅ Dijamin enak, higienis, dan sesuai syariat.<br>✅ Lengkap dengan
+                                        nasi box, sate, gulai/tongseng, kerupuk, buah, hingga souvenir cantik!<br>✅
+                                        Harga ramah di kantong mulai dari 2 jutaan aja.<br>Yuk, wujudkan aqiqah si buah
+                                        hati dengan mudah bersama Naura Aqiqah!<br>📲 Hubungi WhatsApp kami sekarang:
+                                        0817-6656-999<br>Instagram: @nauraaqiqah<br>#aqiqahtangerang #nauraaqiqah
+                                        #aqiqahjakarta #jasaaqiqah #aqiqahanak</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7669842957469601044?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
                                 </div>
                             </article>
                             <article class="tt-card">
                                 <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_09.png"
-                                        alt="Dokumentasi video TikTok Naura 09" loading="lazy" decoding="async">
+                                    <img src="assets/img/tiktok/scene_04.png" alt="Dokumentasi video TikTok Naura 04"
+                                        loading="lazy" decoding="async">
                                 </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2025-11-10"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">Si kecil tertidur pulas, doa mengalun pelan, dan wangi rempah memenuhi rumah—syukur terasa dekat. Hari ini, kita ingin merayakan dengan hangat: pelukan keluarga, senyum kerabat, dan hidangan yang dibuat sepenuh hati.<br>Naura Aqiqah menyiapkan semuanya agar Ayah–Bunda fokus pada doa terbaik untuk buah hati: dari penyembelihan syar&#x27;i, domba empuk berbumbu kaya rempah, hingga paket hantaran yang rapi &amp; siap dibagikan. Rasa yang lembut di lidah, rapi di mata, tenang di hati.<br>Kenapa bersama Naura Aqiqah?<br>- Rasa lezat, bumbu rempah khas<br>- Proses syar&#x27;i &amp; higienis<br>- Paket lengkap, tinggal kirim<br>- Konsultasi porsi &amp; menu sampai cocok<br>Terima kasih untuk setiap keluarga yang sudah mempercayakan momen.<br>berharga ini kepada kami. Ingin dibuatkan juga? Chat kami sekarang, biar Naura yang urus detailnya—Ayah–Bunda tinggal memeluk, mendoakan, dan berbagi kebahagiaan.<br>#NauraAqiqah #Aqiqah #AqiqahSyari #CateringAqiqah #AqiqahLezat #RasaKayaRempah #AqiqahTanpaRibet</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7570747645958868242?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
-                                </div>
-                            </article>
-                            <article class="tt-card">
-                                <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_10.png"
-                                        alt="Dokumentasi video TikTok Naura 10" loading="lazy" decoding="async">
-                                </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2025-11-08"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">Alhamdulillah, hari ini Naura Aqiqah mendampingi syukuran aqiqah Yoshi Virendra, putra pertama Bapak Urip Nopiyanto dan Ibu Anastasia Susiyani. Paket aqiqah lengkap kami dimasak higienis dan diantar ke Kapuk RT 021/RW 012 No.102, Cengkareng – Jakarta Barat. 🤍🐐<br>Terima kasih kepada keluarga atas kepercayaannya. Semoga Yoshi tumbuh sehat, cerdas, dan menjadi anak salih, penyejuk hati Ayah dan Bunda. Barakallahu fiikum. 🌿<br>Ayah Bunda yang sedang merencanakan aqiqah, silakan klik link di bio untuk konsultasi paket &amp; pemesanan—biar kami yang siapkan, Ayah Bunda tinggal menikmati kebahagiaannya bersama keluarga. ✨<br>#NauraAqiqah #Aqiqah #SyukuranAqiqah #AqiqahSesuaiSunnah #KambingAqiqah<br>#PaketAqiqah #CateringAqiqah</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7570252158008921362?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-11-08"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">Bingung nyari jasa aqiqah yang praktis, enak, dan terpercaya?
+                                        Nggak usah pusing mikirin kambingnya, karena di Naura Aqiqah &amp; Catering
+                                        semuanya sudah siap saji dalam bentuk sate dan gulai yang lezat! 🍽️<br>Tersedia
+                                        berbagai pilihan paket:<br>Paket Hemat<br>Paket Eksklusif<br>🎁 Spesial Gebyar
+                                        Milad ke-14 (Periode November 2026): Dapatkan promo menarik serta ekstra
+                                        souvenir spesial untuk setiap pemesanan!<br>Yuk, wujudkan aqiqah buah hati
+                                        tercinta dengan mudah bersama Naura Aqiqah!<br>#nauraaqiqah #aqiqahkeluarga
+                                        #paketaqiqah #cateringmurah #GebyarMiladNaura</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7705784360322026772?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
                                 </div>
                             </article>
                             <article class="tt-card">
                                 <div class="tt-media">
-                                    <img src="assets/img/tiktok/scene_11.png"
-                                        alt="Dokumentasi video TikTok Naura 11" loading="lazy" decoding="async">
+                                    <img src="assets/img/tiktok/scene_05.png" alt="Dokumentasi video TikTok Naura 05"
+                                        loading="lazy" decoding="async">
                                 </div>
-                                <div class="tt-body"><span class="tt-meta"><time datetime="2025-11-07"></time><span class="tt-relative"></span></span>
-                                    <p class="tt-desc">&quot;Tambah dikit lagi, nanti juga tenang…&quot;<br>Itu yang Ardan ulang-ulang tiap lembur. Bonus naik, angka rekening bertambah, tapi aneh—dadanya justru makin sesak. Target tercapai, hati tetap kosong.<br>Suatu malam, ia pulang larut. Di depan rumah, ibunya duduk menunggu sambil tersenyum, &quot;Nak, rezeki itu bukan hanya yang masuk ke dompet, tapi yang membawa tenang di dada.&quot;<br>Ardan terdiam. Selama ini, ia berlari mengejar angka—bukan makna. Niatnya kabur: kerja agar dipuji, agar gengsi naik, agar nafsu terpenuhi. Lelahnya jadi tak bernilai, karena arah tak tertata.<br>Esoknya, Ardan mengubah hal kecil:<br>Niatkan kerja &quot;lillāh&quot;—menunaikan amanah, bukan memuaskan nafsu.<br>Sisihkan sedekah meski sedikit, agar harta dibersihkan.<br>Pilih jujur meski lambat, karena barakah tidak datang lewat jalan pintas.<br>Syukuri yang ada, daripada terus merasa kurang.<br>Perlahan, ia merasakan beda: pekerjaan sama, tapi hatinya ringan.<br>Gajinya mungkin belum melonjak, tapi rezekinya meluas—kesehatan,<br>ketenangan, doa orang tua, hubungan yang membaik.<br>Ia paham, bahaya mengejar rezeki demi nafsu bukan sekadar lelah tanpa akhir—tapi hilangnya barakah. Dan tanpa barakah, besar pun terasa hampa.<br>Nabi mengajarkan, “Sesungguhnya amal itu bergantung pada niat.”<br>Maka luruskan niat, jaga amanah, kejar ridha Allah—bukan sekadar angka. Karena rezeki terbaik adalah yang membuat kita makin dekat pada-Nya.<br>🎯 Simpan sebagai pengingat.<br>🤝 Bagikan ke sahabat yang sedang berjuang mencari nafkah.<br>🤲 “Ya Allah, cukupkan kami dengan rezeki yang halal dan berkah, jauhkan dari yang melalaikan.”<br>#NiatKarenaAllah #BarakahBukanSekadarBanyak #KerjaIbadah #HijrahFinansial #AntiNafsuBerlebihan #RezekiBerkah #EdukasiIslami #MotivasiHijrah #Sedekah #Syukur</p>
-                                    <span class="tt-more-row"><button class="tt-more" type="button" aria-haspopup="dialog" hidden>Selengkapnya</button></span>
-                                    <a class="btn btn-primary tt-link" href="https://www.tiktok.com/@nauraaqiqah/video/7569639966804938002?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029" target="_blank"
-                                        rel="noopener">Tonton di TikTok</a>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-06-17"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">Catering Aqiqah Besek Bantu Exclusive #aqiqah #aqiqahtangerang
+                                        #aqiqahjakarta #boxexclusive #besekbambu</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7652359015556664596?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
+                                </div>
+                            </article>
+                            <article class="tt-card">
+                                <div class="tt-media">
+                                    <img src="assets/img/tiktok/scene_06.png" alt="Dokumentasi video TikTok Naura 06"
+                                        loading="lazy" decoding="async">
+                                </div>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2026-02-27"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">Day 9 Ramadhan #catering #aqiqah #aqiqahjakarta #aqiqahtangerang
+                                        #ramadhan</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7611318338064665877?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
+                                </div>
+                            </article>
+                            <article class="tt-card">
+                                <div class="tt-media">
+                                    <img src="assets/img/tiktok/scene_07.png" alt="Dokumentasi video TikTok Naura 07"
+                                        loading="lazy" decoding="async">
+                                </div>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2025-11-14"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">Terima kasih banyak Kak Miranti Dwi Daralia 🥰<br>Sejak 2018
+                                        sampai 2025 tetap percaya aqiqahnya di Naura, rasanya tetap sama, tidak bau
+                                        kambing dan selalu datang tepat waktu. Testimoni seperti ini yang bikin Naura
+                                        terus semangat menjaga rasa dan amanah di setiap porsi yang Bunda dan keluarga
+                                        terima.<br>Buat Bunda yang ingin aqiqah praktis, enak, dan terjamin
+                                        kehalalannya, yuk serahkan pada Naura Aqiqah.<br>📞 Hubungi kami di 0817 6656
+                                        999<br>🌐 Atau langsung pesan lewat: www.nauraaqiqah.com /
+                                        www.promo.nauraaqiqah.com<br>Yuk, jadikan momen aqiqah si kecil lebih berkesan
+                                        bersama Naura Aqiqah 💙🐐</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7572219342570409223?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
+                                </div>
+                            </article>
+                            <article class="tt-card">
+                                <div class="tt-media">
+                                    <img src="assets/img/tiktok/scene_08.png" alt="Dokumentasi video TikTok Naura 08"
+                                        loading="lazy" decoding="async">
+                                </div>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2025-11-11"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">Pagi ini tim Naura Aqiqah mengantar paket aqiqah yang diniatkan
+                                        sebagai sedekah jariyah untuk ananda Alm. Irzha Jumadi (Lampung, 14 Sept 2017 —
+                                        wafat 15 Apr 2025), anak ke-2 dari Ayah Irdat Jumadi dan Ibu Fitri.
+                                        Allahummaghfirlahū warhamhū. 🕊️<br>📍 Pengantaran: Jl. Kampung Nelayan RT 05/04
+                                        No. 23, Kamal Muara, Penjaringan, Jakarta Utara – semoga hidangan yang diolah
+                                        dengan standar higienis dan proses sembelih syar&#x27;i ini membawa keberkahan
+                                        bagi seluruh keluarga dan tetangga yang menikmatinya.<br>Terima kasih banyak
+                                        kepada keluarga yang telah mempercayakan momen penuh doa ini kepada Naura
+                                        Aqiqah. Semoga pahala senantiasa mengalir untuk ananda dan menjadi penguat bagi
+                                        Ayah, Ibu, serta seluruh keluarga. 🤲<br>Ingin melaksanakan aqiqah yang rapi,
+                                        syar&#x27;i, dan siap kirim?<br>👉 Cek promo di link di bio atau kunjungi
+                                        www.nauraaqiqah.com</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7570747207327141138?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
+                                </div>
+                            </article>
+                            <article class="tt-card">
+                                <div class="tt-media">
+                                    <img src="assets/img/tiktok/scene_09.png" alt="Dokumentasi video TikTok Naura 09"
+                                        loading="lazy" decoding="async">
+                                </div>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2025-11-10"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">Si kecil tertidur pulas, doa mengalun pelan, dan wangi rempah
+                                        memenuhi rumah—syukur terasa dekat. Hari ini, kita ingin merayakan dengan
+                                        hangat: pelukan keluarga, senyum kerabat, dan hidangan yang dibuat sepenuh
+                                        hati.<br>Naura Aqiqah menyiapkan semuanya agar Ayah–Bunda fokus pada doa terbaik
+                                        untuk buah hati: dari penyembelihan syar&#x27;i, domba empuk berbumbu kaya
+                                        rempah, hingga paket hantaran yang rapi &amp; siap dibagikan. Rasa yang lembut
+                                        di lidah, rapi di mata, tenang di hati.<br>Kenapa bersama Naura Aqiqah?<br>-
+                                        Rasa lezat, bumbu rempah khas<br>- Proses syar&#x27;i &amp; higienis<br>- Paket
+                                        lengkap, tinggal kirim<br>- Konsultasi porsi &amp; menu sampai cocok<br>Terima
+                                        kasih untuk setiap keluarga yang sudah mempercayakan momen.<br>berharga ini
+                                        kepada kami. Ingin dibuatkan juga? Chat kami sekarang, biar Naura yang urus
+                                        detailnya—Ayah–Bunda tinggal memeluk, mendoakan, dan berbagi
+                                        kebahagiaan.<br>#NauraAqiqah #Aqiqah #AqiqahSyari #CateringAqiqah #AqiqahLezat
+                                        #RasaKayaRempah #AqiqahTanpaRibet</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7570747645958868242?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
+                                </div>
+                            </article>
+                            <article class="tt-card">
+                                <div class="tt-media">
+                                    <img src="assets/img/tiktok/scene_10.png" alt="Dokumentasi video TikTok Naura 10"
+                                        loading="lazy" decoding="async">
+                                </div>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2025-11-08"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">Alhamdulillah, hari ini Naura Aqiqah mendampingi syukuran aqiqah
+                                        Yoshi Virendra, putra pertama Bapak Urip Nopiyanto dan Ibu Anastasia Susiyani.
+                                        Paket aqiqah lengkap kami dimasak higienis dan diantar ke Kapuk RT 021/RW 012
+                                        No.102, Cengkareng – Jakarta Barat. 🤍🐐<br>Terima kasih kepada keluarga atas
+                                        kepercayaannya. Semoga Yoshi tumbuh sehat, cerdas, dan menjadi anak salih,
+                                        penyejuk hati Ayah dan Bunda. Barakallahu fiikum. 🌿<br>Ayah Bunda yang sedang
+                                        merencanakan aqiqah, silakan klik link di bio untuk konsultasi paket &amp;
+                                        pemesanan—biar kami yang siapkan, Ayah Bunda tinggal menikmati kebahagiaannya
+                                        bersama keluarga. ✨<br>#NauraAqiqah #Aqiqah #SyukuranAqiqah #AqiqahSesuaiSunnah
+                                        #KambingAqiqah<br>#PaketAqiqah #CateringAqiqah</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7570252158008921362?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
+                                </div>
+                            </article>
+                            <article class="tt-card">
+                                <div class="tt-media">
+                                    <img src="assets/img/tiktok/scene_11.png" alt="Dokumentasi video TikTok Naura 11"
+                                        loading="lazy" decoding="async">
+                                </div>
+                                <div class="tt-body"><span class="tt-meta"><time datetime="2025-11-07"></time><span
+                                            class="tt-relative"></span></span>
+                                    <p class="tt-desc">&quot;Tambah dikit lagi, nanti juga tenang…&quot;<br>Itu yang
+                                        Ardan ulang-ulang tiap lembur. Bonus naik, angka rekening bertambah, tapi
+                                        aneh—dadanya justru makin sesak. Target tercapai, hati tetap kosong.<br>Suatu
+                                        malam, ia pulang larut. Di depan rumah, ibunya duduk menunggu sambil tersenyum,
+                                        &quot;Nak, rezeki itu bukan hanya yang masuk ke dompet, tapi yang membawa tenang
+                                        di dada.&quot;<br>Ardan terdiam. Selama ini, ia berlari mengejar angka—bukan
+                                        makna. Niatnya kabur: kerja agar dipuji, agar gengsi naik, agar nafsu terpenuhi.
+                                        Lelahnya jadi tak bernilai, karena arah tak tertata.<br>Esoknya, Ardan mengubah
+                                        hal kecil:<br>Niatkan kerja &quot;lillāh&quot;—menunaikan amanah, bukan
+                                        memuaskan nafsu.<br>Sisihkan sedekah meski sedikit, agar harta
+                                        dibersihkan.<br>Pilih jujur meski lambat, karena barakah tidak datang lewat
+                                        jalan pintas.<br>Syukuri yang ada, daripada terus merasa kurang.<br>Perlahan, ia
+                                        merasakan beda: pekerjaan sama, tapi hatinya ringan.<br>Gajinya mungkin belum
+                                        melonjak, tapi rezekinya meluas—kesehatan,<br>ketenangan, doa orang tua,
+                                        hubungan yang membaik.<br>Ia paham, bahaya mengejar rezeki demi nafsu bukan
+                                        sekadar lelah tanpa akhir—tapi hilangnya barakah. Dan tanpa barakah, besar pun
+                                        terasa hampa.<br>Nabi mengajarkan, “Sesungguhnya amal itu bergantung pada
+                                        niat.”<br>Maka luruskan niat, jaga amanah, kejar ridha Allah—bukan sekadar
+                                        angka. Karena rezeki terbaik adalah yang membuat kita makin dekat
+                                        pada-Nya.<br>🎯 Simpan sebagai pengingat.<br>🤝 Bagikan ke sahabat yang sedang
+                                        berjuang mencari nafkah.<br>🤲 “Ya Allah, cukupkan kami dengan rezeki yang halal
+                                        dan berkah, jauhkan dari yang melalaikan.”<br>#NiatKarenaAllah
+                                        #BarakahBukanSekadarBanyak #KerjaIbadah #HijrahFinansial #AntiNafsuBerlebihan
+                                        #RezekiBerkah #EdukasiIslami #MotivasiHijrah #Sedekah #Syukur</p>
+                                    <span class="tt-more-row"><button class="tt-more" type="button"
+                                            aria-haspopup="dialog" hidden>Selengkapnya</button></span>
+                                    <a class="btn btn-primary tt-link"
+                                        href="https://www.tiktok.com/@nauraaqiqah/video/7569639966804938002?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7681571529633515029"
+                                        target="_blank" rel="noopener">Tonton di TikTok</a>
                                 </div>
                             </article>
                         </div>
                     </div>
                     <div class="tt-controls">
-                        <button class="tt-control tt-prev" type="button"
-                            aria-label="Video TikTok sebelumnya"><span aria-hidden="true">←</span></button>
+                        <button class="tt-control tt-prev" type="button" aria-label="Video TikTok sebelumnya"><span
+                                aria-hidden="true">←</span></button>
                         <div class="tt-counter" aria-live="polite">01 / 11</div>
-                        <button class="tt-control tt-next" type="button"
-                            aria-label="Video TikTok berikutnya"><span aria-hidden="true">→</span></button>
+                        <button class="tt-control tt-next" type="button" aria-label="Video TikTok berikutnya"><span
+                                aria-hidden="true">→</span></button>
                     </div>
                 </div>
-                <dialog class="tt-dialog" id="tiktok-detail-dialog" aria-label="Detail video TikTok" aria-describedby="tt-dialog-hint">
+                <dialog class="tt-dialog" id="tiktok-detail-dialog" aria-label="Detail video TikTok"
+                    aria-describedby="tt-dialog-hint">
                     <button class="tt-dialog-close" type="button" aria-label="Tutup detail video TikTok">
                         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" focusable="false">
                             <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"
@@ -760,191 +1017,218 @@
                     <div class="doc-viewport testimonial-viewport">
                         <div class="doc-track testimonial-track">
                             <article class="testimonial-card review-card">
-                        <div class="review-head">
-                            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
-                            <span class="waktu-ulasan" data-tanggal="2026-11-12"></span>
-                        </div>
-                        <p class="review-text">ketiga kalinya pesan di naura aqiqah, 2018 anak pertama, 2021 anak kedua,
-                            2026 keponakan aku.. selain masakannya enakk, pelayanan ramah dan memuaskan + fast respon 😇
-                            rencananya bulan depan bakal repeat order lagi, buat acara sunatan keponakan 😇 ...</p>
-                        <div class="review-author"><strong>Arsyila Azzahra Rahman</strong><span>Google Maps • Cabang
-                                Tangerang</span></div>
-                        <div class="review-photos">
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-arsyila-azzahra-rahman.png"
-                                target="_blank" rel="noopener" aria-label="Buka foto ulasan Arsyila Azzahra Rahman"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-arsyila-azzahra-rahman.png"
-                                    alt="Foto ulasan Google Maps dari Arsyila Azzahra Rahman" loading="lazy"
-                                    decoding="async"></a>
-                        </div>
-                    </article>
-                    <article class="testimonial-card review-card">
-                        <div class="review-head">
-                            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
-                            <span class="waktu-ulasan" data-tanggal="2026-11-12"></span>
-                        </div>
-                        <p class="review-text">Rasa masakannya berkelas harga murah terjangkau bersih kami senang
-                            bekerja
-                            sama dengan naura aqiqah</p>
-                        <div class="review-author"><strong>Hanif Afriyan</strong><span>Google Maps • Cabang
-                                Tangerang</span></div>
-                        <div class="review-photos">
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-hanif-afriyan.png" target="_blank"
-                                rel="noopener" aria-label="Buka foto ulasan Hanif Afriyan"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-hanif-afriyan.png"
-                                    alt="Foto ulasan Google Maps dari Hanif Afriyan" loading="lazy"
-                                    decoding="async"></a>
-                        </div>
-                    </article>
-                    <article class="testimonial-card review-card">
-                        <div class="review-head">
-                            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
-                            <span class="waktu-ulasan" data-tanggal="2026-10-26"></span>
-                        </div>
-                        <p class="review-text">Alhamdulillah selalu langganan urusan Aqiqah pakai Naura dari Aqiqah
-                            keponakan sampai Aqiqah anak, packingannya bagus, masakannya enak, yg pasti bonusannya ma
-                            syaa Allah banyak banget, admin responsif dan informatif. Sukses berkah selalu Naura
-                            catering&amp;aqiqah</p>
-                        <div class="review-author"><strong>Jafra skin care Cengkareng (Kosmeti...</strong><span>Google
-                                Maps • Cabang Tangerang</span></div>
-                        <div class="review-photos">
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-jafra-skin-care-cengkareng-1.png"
-                                target="_blank" rel="noopener"
-                                aria-label="Buka foto ulasan Jafra skin care Cengkareng, bagian 1"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-jafra-skin-care-cengkareng-1.png"
-                                    alt="Foto ulasan Google Maps dari Jafra skin care Cengkareng, bagian 1"
-                                    loading="lazy" decoding="async"></a>
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-jafra-skin-care-cengkareng-2.png"
-                                target="_blank" rel="noopener"
-                                aria-label="Buka foto ulasan Jafra skin care Cengkareng, bagian 2"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-jafra-skin-care-cengkareng-2.png"
-                                    alt="Foto ulasan Google Maps dari Jafra skin care Cengkareng, bagian 2"
-                                    loading="lazy" decoding="async"></a>
-                        </div>
-                    </article>
-                    <article class="testimonial-card review-card">
-                        <div class="review-head">
-                            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
-                            <span class="waktu-ulasan" data-tanggal="2026-09-26"></span>
-                        </div>
-                        <p class="review-text">Masyaallah tabarakallah😍 ke-3 kalinya pakai jasa aqiqah catering by
-                            Naura
-                            aqiqah😍 selain amanah, harga bersahabat &amp; cita rasanya yg enak daging kambingnya juga
-                            gak
-                            bau prengus👍 the best Naura aqiqah sukses dan amanah terus🫶 Insyaallah bakal jadi
-                            langganan
-                            terus😍 🫶 ...</p>
-                        <div class="review-author"><strong>Suci Almeera Shalu</strong><span>Google Maps • Cabang
-                                Tangerang</span></div>
-                        <div class="review-photos">
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-suci-almeera-shalu-1.png" target="_blank"
-                                rel="noopener" aria-label="Buka foto ulasan Suci Almeera Shalu, bagian 1"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-suci-almeera-shalu-1.png"
-                                    alt="Foto ulasan Google Maps dari Suci Almeera Shalu, bagian 1" loading="lazy"
-                                    decoding="async"></a>
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-suci-almeera-shalu-2.png" target="_blank"
-                                rel="noopener" aria-label="Buka foto ulasan Suci Almeera Shalu, bagian 2"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-suci-almeera-shalu-2.png"
-                                    alt="Foto ulasan Google Maps dari Suci Almeera Shalu, bagian 2" loading="lazy"
-                                    decoding="async"></a>
-                        </div>
-                    </article>
-                    <article class="testimonial-card review-card">
-                        <div class="review-head">
-                            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
-                            <span class="waktu-ulasan" data-tanggal="2026-09-26"></span>
-                        </div>
-                        <p class="review-text">Alhamdullillah berjalan dengan lancar<br> Terimakasih Naura Aqiqah sudah
-                            membersamai acara aqiqah anak kami 🥰<br> Review makanan dari yg menikmatinya pada bilang
-                            enakkk dan gk bau embee nya 👍🏻<br> Semoga Naura Aqiqah sukses selalu yaa 🤲🏻 ...</p>
-                        <div class="review-author"><strong>Lia ismiati</strong><span>Google Maps • Cabang
-                                Tangerang</span></div>
-                        <div class="review-photos">
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-1.png" target="_blank"
-                                rel="noopener" aria-label="Buka foto ulasan Lia ismiati, bagian 1"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-1.png"
-                                    alt="Foto ulasan Google Maps dari Lia ismiati, bagian 1" loading="lazy"
-                                    decoding="async"></a>
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-2.png" target="_blank"
-                                rel="noopener" aria-label="Buka foto ulasan Lia ismiati, bagian 2"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-2.png"
-                                    alt="Foto ulasan Google Maps dari Lia ismiati, bagian 2" loading="lazy"
-                                    decoding="async"></a>
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-3.png" target="_blank"
-                                rel="noopener" aria-label="Buka foto ulasan Lia ismiati, bagian 3"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-3.png"
-                                    alt="Foto ulasan Google Maps dari Lia ismiati, bagian 3" loading="lazy"
-                                    decoding="async"></a>
-                        </div>
-                    </article>
-                    <article class="testimonial-card review-card">
-                        <div class="review-head">
-                            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
-                            <span class="waktu-ulasan" data-tanggal="2026-10-26"></span>
-                        </div>
-                        <p class="review-text">Masyaallah tabarakallah alhamdulillah berjalan dengan lancar semua aqiqah
-                            anak kedua kami , naura langganan dari anak pertama smpai anak kedua . Datang tepat waktu,
-                            makanan masih panas sampai rumah, dapat bonus souvenir tambahan karna sdh langganan
-                            terimakasih naura membantu kelancaran proses aqekah anak pertama dan ke dua kami 💖 🙏 🙏
-                            ...
-                        </p>
-                        <div class="review-author"><strong>Prinanti Mandalia</strong><span>Google Maps • Cabang
-                                Tangerang</span></div>
-                        <div class="review-photos">
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-prinanti-mandalia.png" target="_blank"
-                                rel="noopener" aria-label="Buka foto ulasan Prinanti Mandalia"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-prinanti-mandalia.png"
-                                    alt="Foto ulasan Google Maps dari Prinanti Mandalia" loading="lazy"
-                                    decoding="async"></a>
-                        </div>
-                    </article>
-                    <article class="testimonial-card review-card">
-                        <div class="review-head">
-                            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
-                            <span class="waktu-ulasan" data-tanggal="2026-07-26"></span>
-                        </div>
-                        <p class="review-text">Pesen dadakan h+1 untuk alm Bapak saya.<br> Alhamdulillah bisa dibantu
-                            sama Naura Aqiqah.<br> kakanya informatif sekali, kurir yang anter masyaAllah tepat waktu.
-                            Saya
-                            pilih menu teriyaki + tongseng enak sekali makanya.</p>
-                        <div class="review-author"><strong>Albirru Tenta Tarigan</strong><span>Google Maps • Cabang
-                                Tangerang</span></div>
-                        <div class="review-photos">
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-albirru-tenta-tarigan-1.png"
-                                target="_blank" rel="noopener"
-                                aria-label="Buka foto ulasan Albirru Tenta Tarigan, bagian 1"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-albirru-tenta-tarigan-1.png"
-                                    alt="Foto ulasan Google Maps dari Albirru Tenta Tarigan, bagian 1" loading="lazy"
-                                    decoding="async"></a>
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-albirru-tenta-tarigan-2.png"
-                                target="_blank" rel="noopener"
-                                aria-label="Buka foto ulasan Albirru Tenta Tarigan, bagian 2"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-albirru-tenta-tarigan-2.png"
-                                    alt="Foto ulasan Google Maps dari Albirru Tenta Tarigan, bagian 2" loading="lazy"
-                                    decoding="async"></a>
-                        </div>
-                    </article>
-                    <article class="testimonial-card review-card">
-                        <div class="review-head">
-                            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
-                            <span class="waktu-ulasan" data-tanggal="2026-08-26"></span>
-                        </div>
-                        <p class="review-text">Alhamdulillah Barakallah<br> Tasyakuran aqiqah lancar dengan Naura
-                            Aqiqah..<br> Prosesnya transparan, dan bisa sesuai dengan request...<br> Yg terpenting itu
-                            masakannya dijamin gak ngecewain...<br> Semoga berkah, sukses selalu 🙏🙏</p>
-                        <div class="review-author"><strong>Eko Nur Wahyudin</strong><span>Google Maps • Cabang
-                                Tangerang</span></div>
-                        <div class="review-photos">
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-eko-nur-wahyudin-1.png" target="_blank"
-                                rel="noopener" aria-label="Buka foto ulasan Eko Nur Wahyudin, bagian 1"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-eko-nur-wahyudin-1.png"
-                                    alt="Foto ulasan Google Maps dari Eko Nur Wahyudin, bagian 1" loading="lazy"
-                                    decoding="async"></a>
-                            <a href="assets/img/foto-ulasan-cabang-tng/ulasan-eko-nur-wahyudin-2.png" target="_blank"
-                                rel="noopener" aria-label="Buka foto ulasan Eko Nur Wahyudin, bagian 2"><img
-                                    src="assets/img/foto-ulasan-cabang-tng/ulasan-eko-nur-wahyudin-2.png"
-                                    alt="Foto ulasan Google Maps dari Eko Nur Wahyudin, bagian 2" loading="lazy"
-                                    decoding="async"></a>
-                        </div>
+                                <div class="review-head">
+                                    <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+                                    <span class="waktu-ulasan" data-tanggal="2026-11-12"></span>
+                                </div>
+                                <p class="review-text">ketiga kalinya pesan di naura aqiqah, 2018 anak pertama, 2021
+                                    anak kedua,
+                                    2026 keponakan aku.. selain masakannya enakk, pelayanan ramah dan memuaskan + fast
+                                    respon 😇
+                                    rencananya bulan depan bakal repeat order lagi, buat acara sunatan keponakan 😇 ...
+                                </p>
+                                <div class="review-author"><strong>Arsyila Azzahra Rahman</strong><span>Google Maps •
+                                        Cabang
+                                        Tangerang</span></div>
+                                <div class="review-photos">
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-arsyila-azzahra-rahman.png"
+                                        target="_blank" rel="noopener"
+                                        aria-label="Buka foto ulasan Arsyila Azzahra Rahman"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-arsyila-azzahra-rahman.png"
+                                            alt="Foto ulasan Google Maps dari Arsyila Azzahra Rahman" loading="lazy"
+                                            decoding="async"></a>
+                                </div>
+                            </article>
+                            <article class="testimonial-card review-card">
+                                <div class="review-head">
+                                    <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+                                    <span class="waktu-ulasan" data-tanggal="2026-11-12"></span>
+                                </div>
+                                <p class="review-text">Rasa masakannya berkelas harga murah terjangkau bersih kami
+                                    senang
+                                    bekerja
+                                    sama dengan naura aqiqah</p>
+                                <div class="review-author"><strong>Hanif Afriyan</strong><span>Google Maps • Cabang
+                                        Tangerang</span></div>
+                                <div class="review-photos">
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-hanif-afriyan.png" target="_blank"
+                                        rel="noopener" aria-label="Buka foto ulasan Hanif Afriyan"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-hanif-afriyan.png"
+                                            alt="Foto ulasan Google Maps dari Hanif Afriyan" loading="lazy"
+                                            decoding="async"></a>
+                                </div>
+                            </article>
+                            <article class="testimonial-card review-card">
+                                <div class="review-head">
+                                    <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+                                    <span class="waktu-ulasan" data-tanggal="2026-10-26"></span>
+                                </div>
+                                <p class="review-text">Alhamdulillah selalu langganan urusan Aqiqah pakai Naura dari
+                                    Aqiqah
+                                    keponakan sampai Aqiqah anak, packingannya bagus, masakannya enak, yg pasti
+                                    bonusannya ma
+                                    syaa Allah banyak banget, admin responsif dan informatif. Sukses berkah selalu Naura
+                                    catering&amp;aqiqah</p>
+                                <div class="review-author"><strong>Jafra skin care Cengkareng
+                                        (Kosmeti...</strong><span>Google
+                                        Maps • Cabang Tangerang</span></div>
+                                <div class="review-photos">
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-jafra-skin-care-cengkareng-1.png"
+                                        target="_blank" rel="noopener"
+                                        aria-label="Buka foto ulasan Jafra skin care Cengkareng, bagian 1"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-jafra-skin-care-cengkareng-1.png"
+                                            alt="Foto ulasan Google Maps dari Jafra skin care Cengkareng, bagian 1"
+                                            loading="lazy" decoding="async"></a>
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-jafra-skin-care-cengkareng-2.png"
+                                        target="_blank" rel="noopener"
+                                        aria-label="Buka foto ulasan Jafra skin care Cengkareng, bagian 2"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-jafra-skin-care-cengkareng-2.png"
+                                            alt="Foto ulasan Google Maps dari Jafra skin care Cengkareng, bagian 2"
+                                            loading="lazy" decoding="async"></a>
+                                </div>
+                            </article>
+                            <article class="testimonial-card review-card">
+                                <div class="review-head">
+                                    <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+                                    <span class="waktu-ulasan" data-tanggal="2026-09-26"></span>
+                                </div>
+                                <p class="review-text">Masyaallah tabarakallah😍 ke-3 kalinya pakai jasa aqiqah catering
+                                    by
+                                    Naura
+                                    aqiqah😍 selain amanah, harga bersahabat &amp; cita rasanya yg enak daging
+                                    kambingnya juga
+                                    gak
+                                    bau prengus👍 the best Naura aqiqah sukses dan amanah terus🫶 Insyaallah bakal jadi
+                                    langganan
+                                    terus😍 🫶 ...</p>
+                                <div class="review-author"><strong>Suci Almeera Shalu</strong><span>Google Maps • Cabang
+                                        Tangerang</span></div>
+                                <div class="review-photos">
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-suci-almeera-shalu-1.png"
+                                        target="_blank" rel="noopener"
+                                        aria-label="Buka foto ulasan Suci Almeera Shalu, bagian 1"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-suci-almeera-shalu-1.png"
+                                            alt="Foto ulasan Google Maps dari Suci Almeera Shalu, bagian 1"
+                                            loading="lazy" decoding="async"></a>
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-suci-almeera-shalu-2.png"
+                                        target="_blank" rel="noopener"
+                                        aria-label="Buka foto ulasan Suci Almeera Shalu, bagian 2"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-suci-almeera-shalu-2.png"
+                                            alt="Foto ulasan Google Maps dari Suci Almeera Shalu, bagian 2"
+                                            loading="lazy" decoding="async"></a>
+                                </div>
+                            </article>
+                            <article class="testimonial-card review-card">
+                                <div class="review-head">
+                                    <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+                                    <span class="waktu-ulasan" data-tanggal="2026-09-26"></span>
+                                </div>
+                                <p class="review-text">Alhamdullillah berjalan dengan lancar<br> Terimakasih Naura
+                                    Aqiqah sudah
+                                    membersamai acara aqiqah anak kami 🥰<br> Review makanan dari yg menikmatinya pada
+                                    bilang
+                                    enakkk dan gk bau embee nya 👍🏻<br> Semoga Naura Aqiqah sukses selalu yaa 🤲🏻 ...
+                                </p>
+                                <div class="review-author"><strong>Lia ismiati</strong><span>Google Maps • Cabang
+                                        Tangerang</span></div>
+                                <div class="review-photos">
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-1.png" target="_blank"
+                                        rel="noopener" aria-label="Buka foto ulasan Lia ismiati, bagian 1"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-1.png"
+                                            alt="Foto ulasan Google Maps dari Lia ismiati, bagian 1" loading="lazy"
+                                            decoding="async"></a>
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-2.png" target="_blank"
+                                        rel="noopener" aria-label="Buka foto ulasan Lia ismiati, bagian 2"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-2.png"
+                                            alt="Foto ulasan Google Maps dari Lia ismiati, bagian 2" loading="lazy"
+                                            decoding="async"></a>
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-3.png" target="_blank"
+                                        rel="noopener" aria-label="Buka foto ulasan Lia ismiati, bagian 3"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-lia-ismiati-3.png"
+                                            alt="Foto ulasan Google Maps dari Lia ismiati, bagian 3" loading="lazy"
+                                            decoding="async"></a>
+                                </div>
+                            </article>
+                            <article class="testimonial-card review-card">
+                                <div class="review-head">
+                                    <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+                                    <span class="waktu-ulasan" data-tanggal="2026-10-26"></span>
+                                </div>
+                                <p class="review-text">Masyaallah tabarakallah alhamdulillah berjalan dengan lancar
+                                    semua aqiqah
+                                    anak kedua kami , naura langganan dari anak pertama smpai anak kedua . Datang tepat
+                                    waktu,
+                                    makanan masih panas sampai rumah, dapat bonus souvenir tambahan karna sdh langganan
+                                    terimakasih naura membantu kelancaran proses aqekah anak pertama dan ke dua kami 💖
+                                    🙏 🙏
+                                    ...
+                                </p>
+                                <div class="review-author"><strong>Prinanti Mandalia</strong><span>Google Maps • Cabang
+                                        Tangerang</span></div>
+                                <div class="review-photos">
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-prinanti-mandalia.png"
+                                        target="_blank" rel="noopener"
+                                        aria-label="Buka foto ulasan Prinanti Mandalia"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-prinanti-mandalia.png"
+                                            alt="Foto ulasan Google Maps dari Prinanti Mandalia" loading="lazy"
+                                            decoding="async"></a>
+                                </div>
+                            </article>
+                            <article class="testimonial-card review-card">
+                                <div class="review-head">
+                                    <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+                                    <span class="waktu-ulasan" data-tanggal="2026-07-26"></span>
+                                </div>
+                                <p class="review-text">Pesen dadakan h+1 untuk alm Bapak saya.<br> Alhamdulillah bisa
+                                    dibantu
+                                    sama Naura Aqiqah.<br> kakanya informatif sekali, kurir yang anter masyaAllah tepat
+                                    waktu.
+                                    Saya
+                                    pilih menu teriyaki + tongseng enak sekali makanya.</p>
+                                <div class="review-author"><strong>Albirru Tenta Tarigan</strong><span>Google Maps •
+                                        Cabang
+                                        Tangerang</span></div>
+                                <div class="review-photos">
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-albirru-tenta-tarigan-1.png"
+                                        target="_blank" rel="noopener"
+                                        aria-label="Buka foto ulasan Albirru Tenta Tarigan, bagian 1"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-albirru-tenta-tarigan-1.png"
+                                            alt="Foto ulasan Google Maps dari Albirru Tenta Tarigan, bagian 1"
+                                            loading="lazy" decoding="async"></a>
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-albirru-tenta-tarigan-2.png"
+                                        target="_blank" rel="noopener"
+                                        aria-label="Buka foto ulasan Albirru Tenta Tarigan, bagian 2"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-albirru-tenta-tarigan-2.png"
+                                            alt="Foto ulasan Google Maps dari Albirru Tenta Tarigan, bagian 2"
+                                            loading="lazy" decoding="async"></a>
+                                </div>
+                            </article>
+                            <article class="testimonial-card review-card">
+                                <div class="review-head">
+                                    <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+                                    <span class="waktu-ulasan" data-tanggal="2026-08-26"></span>
+                                </div>
+                                <p class="review-text">Alhamdulillah Barakallah<br> Tasyakuran aqiqah lancar dengan
+                                    Naura
+                                    Aqiqah..<br> Prosesnya transparan, dan bisa sesuai dengan request...<br> Yg
+                                    terpenting itu
+                                    masakannya dijamin gak ngecewain...<br> Semoga berkah, sukses selalu 🙏🙏</p>
+                                <div class="review-author"><strong>Eko Nur Wahyudin</strong><span>Google Maps • Cabang
+                                        Tangerang</span></div>
+                                <div class="review-photos">
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-eko-nur-wahyudin-1.png"
+                                        target="_blank" rel="noopener"
+                                        aria-label="Buka foto ulasan Eko Nur Wahyudin, bagian 1"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-eko-nur-wahyudin-1.png"
+                                            alt="Foto ulasan Google Maps dari Eko Nur Wahyudin, bagian 1" loading="lazy"
+                                            decoding="async"></a>
+                                    <a href="assets/img/foto-ulasan-cabang-tng/ulasan-eko-nur-wahyudin-2.png"
+                                        target="_blank" rel="noopener"
+                                        aria-label="Buka foto ulasan Eko Nur Wahyudin, bagian 2"><img
+                                            src="assets/img/foto-ulasan-cabang-tng/ulasan-eko-nur-wahyudin-2.png"
+                                            alt="Foto ulasan Google Maps dari Eko Nur Wahyudin, bagian 2" loading="lazy"
+                                            decoding="async"></a>
+                                </div>
                             </article>
                         </div>
                     </div>
@@ -982,7 +1266,8 @@
                             </div>
                         </div>
                         <div class="review-dialog-footer">
-                            <a class="review-dialog-link btn btn-primary" target="_blank" rel="noopener">Lihat di Google Maps</a>
+                            <a class="review-dialog-link btn btn-primary" target="_blank" rel="noopener">Lihat di Google
+                                Maps</a>
                         </div>
                     </dialog>
                 </div>
@@ -1053,13 +1338,17 @@
                             aria-hidden="true">◉</span><span><strong>Instagram</strong><small>@nauraaqiqah</small></span></a>
                     <a class="contact-card" href="https://youtube.com/@nauraaqiqah?si=xgfWOTsLskkhdGS2" target="_blank"
                         rel="noopener"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
-                                focusable="false"><path fill="currentColor"
-                                    d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8Z" /><path fill="#fff"
-                                    d="M10 15V9l5 3-5 3Z" /></svg></span><span><strong>YouTube</strong><small>@nauraaqiqah</small></span></a>
+                                focusable="false">
+                                <path fill="currentColor"
+                                    d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8Z" />
+                                <path fill="#fff" d="M10 15V9l5 3-5 3Z" />
+                            </svg></span><span><strong>YouTube</strong><small>@nauraaqiqah</small></span></a>
                     <a class="contact-card" href="https://www.tiktok.com/@nauraaqiqah" target="_blank"
                         rel="noopener"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
-                                focusable="false"><path fill="currentColor"
-                                    d="M16.7 2h-3.1v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V9.4a5.7 5.7 0 1 0 4.8 5.6V8.2a6.3 6.3 0 0 0 3.6 1.1V6.2a3.5 3.5 0 0 1-3.6-4.2Z" /></svg></span><span><strong>TikTok</strong><small>@nauraaqiqah</small></span></a>
+                                focusable="false">
+                                <path fill="currentColor"
+                                    d="M16.7 2h-3.1v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V9.4a5.7 5.7 0 1 0 4.8 5.6V8.2a6.3 6.3 0 0 0 3.6 1.1V6.2a3.5 3.5 0 0 1-3.6-4.2Z" />
+                            </svg></span><span><strong>TikTok</strong><small>@nauraaqiqah</small></span></a>
                 </div>
                 <div class="branch-grid" aria-label="Lokasi cabang Naura Aqiqah">
                     <article class="branch-card">
@@ -1147,12 +1436,16 @@
                     target="_blank" rel="noopener">Pesan Aqiqah Sekarang</a><a
                     href="mailto:nauraaqiqahofficial@gmail.com">nauraaqiqahofficial@gmail.com</a><a class="social-link"
                     href="https://youtube.com/@nauraaqiqah?si=xgfWOTsLskkhdGS2" target="_blank" rel="noopener"><svg
-                        viewBox="0 0 24 24" focusable="false"><path fill="currentColor"
-                            d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8Z" /><path fill="#fff"
-                            d="M10 15V9l5 3-5 3Z" /></svg><span>YouTube @nauraaqiqah</span></a><a class="social-link"
+                        viewBox="0 0 24 24" focusable="false">
+                        <path fill="currentColor"
+                            d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8Z" />
+                        <path fill="#fff" d="M10 15V9l5 3-5 3Z" />
+                    </svg><span>YouTube @nauraaqiqah</span></a><a class="social-link"
                     href="https://www.tiktok.com/@nauraaqiqah" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"
-                        focusable="false"><path fill="currentColor"
-                            d="M16.7 2h-3.1v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V9.4a5.7 5.7 0 1 0 4.8 5.6V8.2a6.3 6.3 0 0 0 3.6 1.1V6.2a3.5 3.5 0 0 1-3.6-4.2Z" /></svg><span>TikTok @nauraaqiqah</span></a>
+                        focusable="false">
+                        <path fill="currentColor"
+                            d="M16.7 2h-3.1v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V9.4a5.7 5.7 0 1 0 4.8 5.6V8.2a6.3 6.3 0 0 0 3.6 1.1V6.2a3.5 3.5 0 0 1-3.6-4.2Z" />
+                    </svg><span>TikTok @nauraaqiqah</span></a>
             </div>
         </div>
         <div class="container footer-bottom"><span>© <span id="year">2026</span> Naura Aqiqah &amp;

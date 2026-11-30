@@ -1008,19 +1008,22 @@
       var data = (window.NAURA_MENU_PREVIEWS || {})[key] || { title: "", text: "" };
       var text = previewTextValue(data);
       var hasText = !!text;
+      var hasTitle = !!data.title;
       var label = data.title.replace(/:$/, "");
-      dialog.classList.toggle("menu-preview-image-only", !hasText);
+      dialog.classList.toggle("menu-preview-image-only", !hasTitle && !hasText);
       image.src = source.getAttribute("src");
       image.alt = "";
-      previewTitle.textContent = hasText ? data.title : "";
+      previewTitle.textContent = hasTitle ? data.title : "";
       renderPreviewText(previewText, text);
       if (scroller) scroller.scrollTop = 0;
+      orderButton.hidden = !hasText;
       if (hasText) {
         orderButton.textContent = "Pesan Paket Ini";
         orderButton.setAttribute("aria-label", "Pesan Paket Ini: " + label);
         orderButton.href = "https://api.whatsapp.com/send/?phone=628176656999&text=" +
           encodeURIComponent("Saya pesan " + label) + "&type=phone_number&app_absent=0";
       } else {
+        orderButton.textContent = "";
         orderButton.removeAttribute("href");
         orderButton.removeAttribute("aria-label");
       }
@@ -1286,7 +1289,8 @@
     var reviewCards = setupReviewCards(testimoniRoot);
     var menuPriceRoot = document.querySelector("[data-carousel='menu-harga']");
     var menuPreview = setupMenuPreview(menuPriceRoot);
-    setupMenuPreview(document.getElementById("masakan"));
+    var olahanPreview = setupMenuPreview(document.getElementById("masakan"));
+    var menuLamaPreview = setupMenuPreview(document.getElementById("menu-paket-lama"));
     var instances = [];
     var docs = createCarousel(document.querySelector("[data-carousel='docs']"), {
       viewport: ".doc-viewport",
@@ -1295,6 +1299,14 @@
       counter: ".doc-counter",
       prev: ".doc-prev",
       next: ".doc-next"
+    });
+    var olahanDaging = createCarousel(document.querySelector("[data-carousel='olahan-daging']"), {
+      viewport: ".daging-viewport",
+      track: ".daging-track",
+      item: ".daging-card",
+      counter: ".daging-counter",
+      prev: ".daging-prev",
+      next: ".daging-next"
     });
     var menuPrice = createCarousel(menuPriceRoot, {
       viewport: ".menu-price-viewport",
@@ -1337,8 +1349,11 @@
       onSettle: reviewCards.syncClones
     });
     if (docs) instances.push(docs);
+    if (olahanDaging) instances.push(olahanDaging);
     if (menuPrice) instances.push(menuPrice);
     if (menuPreview) instances.push(menuPreview);
+    if (olahanPreview) instances.push(olahanPreview);
+    if (menuLamaPreview) instances.push(menuLamaPreview);
     if (youtube) instances.push(youtube);
     if (tiktok) instances.push(tiktok);
     if (testimoni) instances.push(testimoni);

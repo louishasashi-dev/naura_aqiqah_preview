@@ -12,17 +12,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     hero: {
-      src: "assets/img/menu_dan_boneka/menu/menu-biasa/menu1.jpg",
-      alt: "Menu nasi box aqiqah Naura",
-      label: "Hero — iconnauraaqiqah-full.png",
-      status: "ALTERNATIF",
-      verified: false,
-      enabled: true
-    },
-    mascot: {
-      src: "assets/img/logo/iconnaura-copy-min.png",
-      alt: "Maskot Naura Aqiqah",
-      label: "Maskot Naura Aqiqah",
+      src: "assets/img/logo/hero-primary-img.png",
+      alt: "Foto utama Naura Aqiqah",
+      label: "Hero — hero-primary-img.png",
       status: "ALTERNATIF",
       verified: false,
       enabled: true
@@ -47,6 +39,62 @@ window.NAURA_ASSETS = {
       src: "assets/img/menu_dan_boneka/revisi-baru/paket-masakan-exclusive-naura.jpeg",
       alt: "",
       label: "Paket Exclusive",
+      status: "ALTERNATIF",
+      verified: false,
+      enabled: true
+    },
+    olahanRendang: {
+      src: "assets/img/menu_dan_boneka/menu/olahan-daging/rendang-kambing-hd.jpg",
+      alt: "rendang kambing",
+      label: "rendang kambing",
+      status: "ALTERNATIF",
+      verified: false,
+      enabled: true
+    },
+    olahanSate: {
+      src: "assets/img/menu_dan_boneka/menu/olahan-daging/sate-kambing-HADEREAL.jpg",
+      alt: "sate kambing",
+      label: "sate kambing",
+      status: "ALTERNATIF",
+      verified: false,
+      enabled: true
+    },
+    olahanSemur: {
+      src: "assets/img/menu_dan_boneka/menu/olahan-daging/semur-kambing-hd.jpg",
+      alt: "semur kambing",
+      label: "semur kambing",
+      status: "ALTERNATIF",
+      verified: false,
+      enabled: true
+    },
+    olahanTeriyaki: {
+      src: "assets/img/menu_dan_boneka/menu/olahan-daging/teriyaki-KWAMBENG-HWADERWUEAL.jpg",
+      alt: "teriyaki kambing",
+      label: "teriyaki kambing",
+      status: "ALTERNATIF",
+      verified: false,
+      enabled: true
+    },
+    olahanSop: {
+      src: "assets/img/menu_dan_boneka/menu/olahan-tulang/sop-kambing-hd.jpg",
+      alt: "sop kambing",
+      label: "sop kambing",
+      status: "ALTERNATIF",
+      verified: false,
+      enabled: true
+    },
+    olahanGulai: {
+      src: "assets/img/menu_dan_boneka/menu/olahan-tulang/gulai-kambing-hd.jpg",
+      alt: "gulai kambing",
+      label: "gulai kambing",
+      status: "ALTERNATIF",
+      verified: false,
+      enabled: true
+    },
+    olahanTongseng: {
+      src: "assets/img/menu_dan_boneka/menu/olahan-tulang/tongseng-kambing-hd.jpg",
+      alt: "tongseng kambing",
+      label: "tongseng kambing",
       status: "ALTERNATIF",
       verified: false,
       enabled: true
@@ -127,6 +175,34 @@ window.NAURA_ASSETS = {
 };
 
 window.NAURA_MENU_PREVIEWS = {
+  "olahan-rendang": {
+    title: "rendang kambing",
+    text: ""
+  },
+  "olahan-sate": {
+    title: "sate kambing",
+    text: ""
+  },
+  "olahan-semur": {
+    title: "semur kambing",
+    text: ""
+  },
+  "olahan-teriyaki": {
+    title: "teriyaki kambing",
+    text: ""
+  },
+  "olahan-sop": {
+    title: "sop kambing",
+    text: ""
+  },
+  "olahan-gulai": {
+    title: "gulai kambing",
+    text: ""
+  },
+  "olahan-tongseng": {
+    title: "tongseng kambing",
+    text: ""
+  },
   "price-cover": {
     title: "",
     text: ""
