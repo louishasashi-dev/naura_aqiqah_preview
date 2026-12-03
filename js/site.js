@@ -714,6 +714,8 @@
     var autoplayInterval = options.autoplayInterval || 4000;
     var autoplayResumeDelay = options.autoplayResumeDelay || 3000;
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var hoverCapable = window.matchMedia("(hover: hover)");
+    var tabIntent = false;
     var onMove = options.onMove || function () {};
     var onClone = options.onClone || function () {};
     var onRebuild = options.onRebuild || function () {};
@@ -801,7 +803,7 @@
         autoplayTimer = 0;
         if (shouldPause()) return;
         if (!loop && position >= lastPosition()) {
-          move(-position);
+          wrapToStart();
         } else {
           move(1);
         }
@@ -879,6 +881,32 @@
     }
 
     var transitionTimer = 0;
+    var wrapTimer = 0;
+
+    function wrapToStart() {
+      if (animating) return;
+      if (position <= 0) {
+        scheduleAutoplay();
+        return;
+      }
+      stopAutoplay();
+      onMove();
+      animating = true;
+      pending = 0;
+      track.classList.add("is-wrap-fading");
+      window.clearTimeout(wrapTimer);
+      wrapTimer = window.setTimeout(function () {
+        wrapTimer = 0;
+        position = 0;
+        applyTransform(false);
+        updateCounter();
+        updateButtons();
+        track.classList.remove("is-wrap-fading");
+        onSettle();
+        animating = false;
+        scheduleAutoplay();
+      }, 170);
+    }
 
     function finishMove() {
       if (!animating) return;
@@ -983,24 +1011,56 @@
       pokeAutoplay();
     });
 
+    function hasKeyboardFocus(element) {
+      if (!element || !element.matches) return false;
+      try {
+        return element.matches(":focus-visible");
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function markTabIntent(event) {
+      if (event.key === "Tab") tabIntent = true;
+    }
+
+    function clearTabIntent() {
+      tabIntent = false;
+    }
+
+    function syncHoverMode() {
+      if (hoverCapable.matches || !hovered) return;
+      hovered = false;
+      resumeAutoplay();
+    }
+
+    document.addEventListener("keydown", markTabIntent, true);
+    document.addEventListener("pointerdown", clearTabIntent, true);
+    if (hoverCapable.addEventListener) {
+      hoverCapable.addEventListener("change", syncHoverMode);
+    }
+
     root.addEventListener("mouseenter", function () {
+      if (!hoverCapable.matches) return;
       hovered = true;
       pauseAutoplay();
     });
 
     root.addEventListener("mouseleave", function () {
+      if (!hovered) return;
       hovered = false;
       resumeAutoplay();
     });
 
-    root.addEventListener("focusin", function () {
-      focused = true;
-      pauseAutoplay();
+    root.addEventListener("focusin", function (event) {
+      focused = tabIntent || hasKeyboardFocus(event.target);
+      tabIntent = false;
+      if (focused) pauseAutoplay();
     });
 
     root.addEventListener("focusout", function () {
       window.setTimeout(function () {
-        focused = root.contains(document.activeElement);
+        focused = root.contains(document.activeElement) && hasKeyboardFocus(document.activeElement);
         if (focused) pauseAutoplay();
         else resumeAutoplay();
       }, 0);
