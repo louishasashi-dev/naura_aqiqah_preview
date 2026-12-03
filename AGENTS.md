@@ -57,3 +57,11 @@ Aturan ini berlaku untuk semua pekerjaan, revisi, dan perbaikan di proyek ini.
 ### Aturan teks dari user
 
 Wajib: setiap teks dari user untuk dimasukkan ke web, jarak antarbagian cukup 1 baris kosong, walaupun teks sumbernya memakai 2 baris kosong atau lebih. Jangan menambah jarak ganda lewat br, margin, atau white-space. Hapus baris kosong di awal dan akhir. Isi, urutan, dan susunan daftar tidak diubah.
+
+### Pemakaian skill
+
+- Jika aturan skill bertentangan dengan file ini, ikuti file ini.
+- `ponytail`: saat implementasi gunakan level `lite` atau `full`. Jangan gunakan `ultra` untuk pekerjaan desain.
+- `caveman`: hanya untuk tanya jawab dan debugging singkat. Jangan gunakan untuk laporan atau dokumen, termasuk `docs/AUDIT.md` dan laporan hasil uji.
+- `ui-ux-pro-max`: responsive dan aksesibilitas tidak boleh dikorbankan demi kode yang pendek.
+- Penghematan token tidak boleh mengurangi cakupan AUDIT PENUH.

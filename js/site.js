@@ -710,6 +710,9 @@
     if (!viewport || !track || !counter || !prev || !next || !originals.length) return null;
 
     var loop = options.loop !== false;
+    var autoplay = options.autoplay === true;
+    var autoplayInterval = options.autoplayInterval || 4000;
+    var autoplayResumeDelay = options.autoplayResumeDelay || 3000;
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     var onMove = options.onMove || function () {};
     var onClone = options.onClone || function () {};
@@ -725,6 +728,18 @@
     var suppressClick = false;
     var suppressTimer = 0;
     var resizeFrame = 0;
+    var autoplayTimer = 0;
+    var resumeTimer = 0;
+    function isInViewport() {
+      var rect = root.getBoundingClientRect();
+      return rect.bottom > 0 && rect.right > 0 && rect.top < (window.innerHeight || document.documentElement.clientHeight) && rect.left < (window.innerWidth || document.documentElement.clientWidth);
+    }
+
+    var inView = isInViewport();
+    var hasEnteredView = inView;
+    var hovered = false;
+    var pointerHeld = false;
+    var focused = false;
 
     function pad(value) {
       return String(value).padStart(2, "0");
@@ -747,6 +762,77 @@
 
     function normalizedIndex() {
       return ((position - cloneCount) % realCount + realCount) % realCount;
+    }
+
+    function stopAutoplay() {
+      window.clearTimeout(autoplayTimer);
+      autoplayTimer = 0;
+    }
+
+    function stopResume() {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = 0;
+    }
+
+    function hasBlockingDialog() {
+      var dialogs = root.querySelectorAll("dialog");
+      for (var i = 0; i < dialogs.length; i += 1) {
+        if (dialogs[i].open) return true;
+      }
+      return !!root.closest("dialog[open]");
+    }
+
+    function shouldPause() {
+      return !autoplay ||
+        realCount < 2 ||
+        reduced.matches ||
+        document.hidden ||
+        !inView ||
+        hovered ||
+        pointerHeld ||
+        focused ||
+        hasBlockingDialog();
+    }
+
+    function scheduleAutoplay(delay) {
+      stopAutoplay();
+      if (shouldPause()) return;
+      autoplayTimer = window.setTimeout(function () {
+        autoplayTimer = 0;
+        if (shouldPause()) return;
+        if (!loop && position >= lastPosition()) {
+          move(-position);
+        } else {
+          move(1);
+        }
+      }, typeof delay === "number" ? delay : autoplayInterval);
+    }
+
+    function pauseAutoplay() {
+      stopResume();
+      stopAutoplay();
+    }
+
+    function resumeAutoplay(delay) {
+      if (shouldPause()) return;
+      if (autoplayTimer || resumeTimer) return;
+      stopResume();
+      resumeTimer = window.setTimeout(function () {
+        resumeTimer = 0;
+        scheduleAutoplay();
+      }, typeof delay === "number" ? delay : autoplayResumeDelay);
+    }
+
+    function pokeAutoplay() {
+      pauseAutoplay();
+      resumeAutoplay();
+    }
+
+    if (typeof options.registerAutoplayControl === "function") {
+      options.registerAutoplayControl({
+        pause: pauseAutoplay,
+        resume: resumeAutoplay
+      });
     }
 
     function updateCounter() {
@@ -792,6 +878,26 @@
       onSettle();
     }
 
+    var transitionTimer = 0;
+
+    function finishMove() {
+      if (!animating) return;
+      window.clearTimeout(transitionTimer);
+      transitionTimer = 0;
+      animating = false;
+      normalize();
+      applyTransform(false);
+      updateCounter();
+      updateButtons();
+      onSettle();
+      scheduleAutoplay();
+      if (pending) {
+        var delta = pending;
+        pending = 0;
+        move(delta);
+      }
+    }
+
     function move(delta) {
       if (!delta || realCount < 2) return;
       if (!loop && !animating) {
@@ -801,6 +907,7 @@
           return;
         }
       }
+      stopAutoplay();
       onMove();
       if (animating) {
         pending = delta;
@@ -815,10 +922,13 @@
         updateCounter();
         updateButtons();
         onSettle();
+        scheduleAutoplay();
         return;
       }
       animating = true;
       applyTransform(true);
+      window.clearTimeout(transitionTimer);
+      transitionTimer = window.setTimeout(finishMove, 700);
     }
 
     function rebuild(preserveIndex) {
@@ -859,34 +969,53 @@
     }
 
     track.addEventListener("transitionend", function (event) {
-      if (event.target !== track || event.propertyName !== "transform" || !animating) return;
-      animating = false;
-      normalize();
-      applyTransform(false);
-      updateCounter();
-      updateButtons();
-      onSettle();
-      if (pending) {
-        var delta = pending;
-        pending = 0;
-        move(delta);
-      }
+      if (event.target !== track || event.propertyName !== "transform") return;
+      finishMove();
     });
 
     prev.addEventListener("click", function () {
       move(-1);
+      pokeAutoplay();
     });
 
     next.addEventListener("click", function () {
       move(1);
+      pokeAutoplay();
+    });
+
+    root.addEventListener("mouseenter", function () {
+      hovered = true;
+      pauseAutoplay();
+    });
+
+    root.addEventListener("mouseleave", function () {
+      hovered = false;
+      resumeAutoplay();
+    });
+
+    root.addEventListener("focusin", function () {
+      focused = true;
+      pauseAutoplay();
+    });
+
+    root.addEventListener("focusout", function () {
+      window.setTimeout(function () {
+        focused = root.contains(document.activeElement);
+        if (focused) pauseAutoplay();
+        else resumeAutoplay();
+      }, 0);
     });
 
     viewport.addEventListener("pointerdown", function (event) {
       if (event.button && event.button !== 0) return;
+      pointerHeld = true;
+      pauseAutoplay();
       start = { x: event.clientX, y: event.clientY };
     });
 
     viewport.addEventListener("pointerup", function (event) {
+      pointerHeld = false;
+      resumeAutoplay();
       if (!start) return;
       var deltaX = event.clientX - start.x;
       var deltaY = event.clientY - start.y;
@@ -898,11 +1027,14 @@
           suppressClick = false;
         }, 400);
         move(deltaX < 0 ? 1 : -1);
+        pokeAutoplay();
       }
     });
 
     viewport.addEventListener("pointercancel", function () {
+      pointerHeld = false;
       start = null;
+      resumeAutoplay();
     });
 
     viewport.addEventListener("click", function (event) {
@@ -920,8 +1052,53 @@
       });
     });
 
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) pauseAutoplay();
+      else resumeAutoplay();
+    });
+
+    if (typeof IntersectionObserver !== "undefined") {
+      var observer = new IntersectionObserver(function (entries) {
+        if (!entries.length) return;
+        var nextInView = entries[0].isIntersecting;
+        if (nextInView === inView) return;
+        inView = nextInView;
+        if (inView) {
+          if (!hasEnteredView) {
+            hasEnteredView = true;
+            scheduleAutoplay();
+          } else {
+            resumeAutoplay();
+          }
+        } else {
+          pauseAutoplay();
+        }
+      }, { threshold: 0.2 });
+      observer.observe(root);
+    }
+
+    if (reduced.addEventListener) {
+      reduced.addEventListener("change", function () {
+        pauseAutoplay();
+        resumeAutoplay();
+      });
+    } else if (reduced.addListener) {
+      reduced.addListener(function () {
+        pauseAutoplay();
+        resumeAutoplay();
+      });
+    }
+
     rebuild(false);
-    return { refresh: function () { rebuild(true); } };
+    scheduleAutoplay();
+    return {
+      refresh: function () {
+        rebuild(true);
+        scheduleAutoplay();
+      },
+      pauseAutoplay: pauseAutoplay,
+      resumeAutoplay: resumeAutoplay
+    };
   }
 
   function normalizeHeadingKey(value) {
@@ -976,7 +1153,8 @@
     flushParagraph();
   }
 
-  function setupMenuPreview(root) {
+  function setupMenuPreview(root, options) {
+    options = options || {};
     var noop = function () {};
     if (!root) return { refresh: noop };
     var dialog = root.querySelector(".menu-preview-dialog");
@@ -1048,6 +1226,7 @@
       var scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
       document.documentElement.style.setProperty("--menu-preview-scrollbar-width", scrollbarWidth + "px");
       document.body.classList.add("menu-preview-open");
+      if (typeof options.pauseAutoplay === "function") options.pauseAutoplay();
       dialog.showModal();
       closeButton.focus({ preventScroll: true });
     }
@@ -1099,6 +1278,7 @@
       image.removeAttribute("src");
       if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus({ preventScroll: true });
       lastTrigger = null;
+      if (typeof options.resumeAutoplay === "function") options.resumeAutoplay();
     });
 
     return { refresh: update };
@@ -1288,8 +1468,21 @@
     var testimoniRoot = document.querySelector("[data-carousel='testimoni']");
     var reviewCards = setupReviewCards(testimoniRoot);
     var menuPriceRoot = document.querySelector("[data-carousel='menu-harga']");
-    var menuPreview = setupMenuPreview(menuPriceRoot);
-    var olahanPreview = setupMenuPreview(document.getElementById("masakan"));
+    var menuPriceControl = {};
+    var olahanControl = {};
+    var menuPrice = createCarousel(menuPriceRoot, {
+      viewport: ".menu-price-viewport",
+      track: ".menu-price-track",
+      item: ".menu-price-card",
+      counter: ".menu-price-counter",
+      prev: ".menu-price-prev",
+      next: ".menu-price-next",
+      loop: false,
+      autoplay: true,
+      registerAutoplayControl: function (control) { menuPriceControl = control; }
+    });
+    var menuPreview = setupMenuPreview(menuPriceRoot, menuPriceControl);
+    var olahanPreview = setupMenuPreview(document.getElementById("masakan"), olahanControl);
     var menuLamaPreview = setupMenuPreview(document.getElementById("menu-paket-lama"));
     var instances = [];
     var docs = createCarousel(document.querySelector("[data-carousel='docs']"), {
@@ -1298,7 +1491,8 @@
       item: ".doc-card",
       counter: ".doc-counter",
       prev: ".doc-prev",
-      next: ".doc-next"
+      next: ".doc-next",
+      autoplay: true
     });
     var olahanDaging = createCarousel(document.querySelector("[data-carousel='olahan-daging']"), {
       viewport: ".daging-viewport",
@@ -1306,16 +1500,9 @@
       item: ".daging-card",
       counter: ".daging-counter",
       prev: ".daging-prev",
-      next: ".daging-next"
-    });
-    var menuPrice = createCarousel(menuPriceRoot, {
-      viewport: ".menu-price-viewport",
-      track: ".menu-price-track",
-      item: ".menu-price-card",
-      counter: ".menu-price-counter",
-      prev: ".menu-price-prev",
-      next: ".menu-price-next",
-      loop: false
+      next: ".daging-next",
+      autoplay: true,
+      registerAutoplayControl: function (control) { olahanControl = control; }
     });
     var youtube = createCarousel(youtubeRoot, {
       viewport: ".yt-viewport",
@@ -1324,6 +1511,7 @@
       counter: ".yt-counter",
       prev: ".yt-prev",
       next: ".yt-next",
+      autoplay: true,
       onRebuild: youtubeVideos.refresh,
       onSettle: youtubeVideos.syncClones
     });
@@ -1334,6 +1522,7 @@
       counter: ".tt-counter",
       prev: ".tt-prev",
       next: ".tt-next",
+      autoplay: true,
       onRebuild: tiktokVideos.refresh,
       onSettle: tiktokVideos.syncClones
     });
@@ -1345,6 +1534,7 @@
       prev: ".testimonial-prev",
       next: ".testimonial-next",
       maxVisible: 2,
+      autoplay: true,
       onRebuild: reviewCards.refresh,
       onSettle: reviewCards.syncClones
     });
