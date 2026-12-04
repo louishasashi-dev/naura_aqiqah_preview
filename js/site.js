@@ -1228,6 +1228,7 @@
     var nextButton = dialog.querySelector(".menu-preview-next");
     var indicator = dialog.querySelector(".menu-preview-indicator");
     var previewTitle = dialog.querySelector(".menu-preview-title");
+    var previewTagline = dialog.querySelector(".menu-preview-tagline");
     var previewText = dialog.querySelector(".menu-preview-text");
     var orderButton = dialog.querySelector(".menu-preview-order");
     var scroller = dialog.querySelector(".menu-preview-layout");
@@ -1237,6 +1238,27 @@
 
     function pad(value) {
       return String(value).padStart(2, "0");
+    }
+
+    function renderTaglines(container, taglines) {
+      container.textContent = "";
+      if (!taglines || !taglines.length) {
+        container.hidden = true;
+        return;
+      }
+      taglines.forEach(function (item) {
+        var text = document.createElement("p");
+        text.className = "menu-tagline-item";
+        text.textContent = item.text || "";
+        container.appendChild(text);
+        if (item.note) {
+          var note = document.createElement("p");
+          note.className = "menu-tagline-note";
+          note.textContent = item.note;
+          container.appendChild(note);
+        }
+      });
+      container.hidden = false;
     }
 
     function update() {
@@ -1252,6 +1274,7 @@
       image.src = source.getAttribute("src");
       image.alt = "";
       previewTitle.textContent = hasTitle ? data.title : "";
+      if (previewTagline) renderTaglines(previewTagline, data.taglines);
       renderPreviewText(previewText, text);
       if (scroller) scroller.scrollTop = 0;
       orderButton.hidden = !hasText;

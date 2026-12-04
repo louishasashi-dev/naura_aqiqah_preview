@@ -225,10 +225,30 @@ window.NAURA_MENU_PREVIEWS = {
   },
   "menu-hemat": {
     title: "Paket Hemat (Nasi Box dan dg Kambing Jantan)",
-    text: "Paket Hemat (Nasi Box dan dg Kambing Jantan)\n\nIsi Nasi Box :\n\n* Nasi Putih\n* Acar\n* Kerupuk\n* Sate isi 4 tusuk\n* Gulai 1 Porsi\n* Air Mineral Gelas\n* Sendok\n* Kartu ucapan dlm box\n* Box foto exclusive\n* Kantong Kresek setiap box\n\nFree :\n\n* Undangan Digital\n* Dokumentasi Penyembelihan\n* Mug Foto 1 Pcs\n* Sertifikat Bingkai 1 Pcs\n* Free ongkir jakarta barat dan tangerang\n* Goodie Bag Pink 1 Pcs"
+    text: "Paket Hemat (Nasi Box dan dg Kambing Jantan)\n\nIsi Nasi Box :\n\n* Nasi Putih\n* Acar\n* Kerupuk\n* Sate isi 4 tusuk\n* Gulai 1 Porsi\n* Air Mineral Gelas\n* Sendok\n* Kartu ucapan dlm box\n* Box foto exclusive\n* Kantong Kresek setiap box\n\nFree :\n\n* Undangan Digital\n* Dokumentasi Penyembelihan\n* Mug Foto 1 Pcs\n* Sertifikat Bingkai 1 Pcs\n* Free ongkir jakarta barat dan tangerang\n* Goodie Bag Pink 1 Pcs",
+    taglines: [
+      {
+        text: "Hemat di Kantong, Tetap Lengkap & Nikmat untuk Berbagi!",
+        note: "(Mengangkat kepraktisan menu utama gulai dan sate kambing, kerupuk, acar, kelengkapan makan, serta air mineral cup dalam kemasan box khusus laki-laki maupun perempuan.)"
+      },
+      {
+        text: "Aqiqah Penuh Berkah, Budget Tetap Ramah!",
+        note: "(Menonjolkan nilai ekonomis tanpa mengurangi kelengkapan sajian utama untuk keluarga dan kerabat.)"
+      }
+    ]
   },
   "menu-exclusive": {
     title: "Paket Exclusive (Nasi Box dan dg Kambing Jantan)",
-    text: "Paket Exclusive (Nasi Box dan dg Kambing Jantan)\n\nIsi Nasi Box :\n\n* Nasi Putih\n* Acar\n* Kerupuk\n* Sate isi 4 tusuk\n* Gulai 1 Porsi\n* Minuman Fruit Tea Pouch\n* Pisang\n* Sendok\n* Kartu ucapan dlm box\n* Box foto exclusive\n* Kantong Kresek setiap box\n\nFree :\n\n* Undangan Digital\n* Dokumentasi Penyembelihan\n* Mug Foto 1 Pcs\n* Sertifikat Bingkai 1 Pcs\n* Sajadah/Playmate (pilih salah satu)\n* Boneka Domba\n* Free ongkir jakarta barat dan tangerang\n* Goodie Bag Pink 1 Pcs"
+    text: "Paket Exclusive (Nasi Box dan dg Kambing Jantan)\n\nIsi Nasi Box :\n\n* Nasi Putih\n* Acar\n* Kerupuk\n* Sate isi 4 tusuk\n* Gulai 1 Porsi\n* Minuman Fruit Tea Pouch\n* Pisang\n* Sendok\n* Kartu ucapan dlm box\n* Box foto exclusive\n* Kantong Kresek setiap box\n\nFree :\n\n* Undangan Digital\n* Dokumentasi Penyembelihan\n* Mug Foto 1 Pcs\n* Sertifikat Bingkai 1 Pcs\n* Sajadah/Playmate (pilih salah satu)\n* Boneka Domba\n* Free ongkir jakarta barat dan tangerang\n* Goodie Bag Pink 1 Pcs",
+    taglines: [
+      {
+        text: "Lebih Istimewa, Lebih Lengkap—Hadirkan Kesan Manis di Hari Aqiqah Buah Hati!",
+        note: "(Menyoroti tambahan buah pisang/jeruk dan Fruit Tea pouch di samping menu kambing, kerupuk, acar, dan box khusus laki-laki/perempuan.)"
+      },
+      {
+        text: "Sajian Eksklusif untuk Momen Spesial yang Tak Terlupakan!",
+        note: "(Memberikan kesan premium dan penuh perhatian bagi penerima bingkisan aqiqah.)"
+      }
+    ]
   }
 };
