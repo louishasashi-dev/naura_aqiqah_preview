@@ -245,6 +245,58 @@
     snap(false);
   }
 
+  function setupThemeToggle() {
+    var root = document.documentElement;
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (!toggle) return;
+
+    var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+    function savedTheme() {
+      try {
+        var value = localStorage.getItem("naura-theme");
+        return value === "light" || value === "dark" ? value : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function sync(theme) {
+      var dark = theme === "dark";
+      var meta = document.querySelector('meta[name="theme-color"]');
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+      if (meta) meta.setAttribute("content", dark ? "#1a100b" : "#fffdf9");
+    }
+
+    function apply(theme, persist) {
+      root.setAttribute("data-theme", theme);
+      root.style.colorScheme = theme;
+      if (persist) {
+        try {
+          localStorage.setItem("naura-theme", theme);
+        } catch (error) { }
+      }
+      sync(theme);
+    }
+
+    function followSystem(event) {
+      if (savedTheme()) return;
+      apply(event.matches ? "dark" : "light", false);
+    }
+
+    toggle.addEventListener("click", function () {
+      apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    });
+
+    if (media) {
+      if (media.addEventListener) media.addEventListener("change", followSystem);
+      else if (media.addListener) media.addListener(followSystem);
+    }
+
+    sync(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  }
+
   function setupActiveNav() {
     var nav = document.getElementById("site-nav");
     if (!nav) return;
@@ -1681,6 +1733,7 @@
   var carousels = [];
 
   function initSite() {
+    setupThemeToggle();
     renderAssets();
     setupNav();
     setupActiveNav();

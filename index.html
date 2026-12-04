@@ -4,18 +4,33 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1a100b" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffdf9">
     <meta name="description"
         content="Naura Aqiqah — layanan aqiqah syar'i, halal, dan profesional dengan pengiriman dokumentasi lengkap.">
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var saved = null;
+            try {
+                saved = localStorage.getItem("naura-theme");
+            } catch (error) { }
+            var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            var theme = saved === "light" || saved === "dark" ? saved : (systemDark ? "dark" : "light");
+            root.setAttribute("data-theme", theme);
+            root.style.colorScheme = theme;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", theme === "dark" ? "#1a100b" : "#fffdf9");
+        })();
+    </script>
     <link rel="icon" type="image/png" href="assets/img/logo/iconnauraaqiqah-full.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
     <title>Naura Aqiqah &amp; Catering — Ahlinya Aqiqah Kambing Jantan</title>
-    <link rel="stylesheet" href="css/style.css?v=20261204d">
+    <link rel="stylesheet" href="css/style.css?v=20261204f">
     <script src="js/assets.js?v=20261204b" defer></script>
-    <script src="js/site.js?v=20261204b" defer></script>
+    <script src="js/site.js?v=20261204c" defer></script>
 </head>
 
 <body>
@@ -39,6 +54,20 @@
                     href="https://api.whatsapp.com/send/?phone=628176656999&amp;text=Saya%20Pesan%20Paket%20Aqiqah&amp;type=phone_number&amp;app_absent=0"
                     target="_blank" rel="noopener">Pesan Paket</a>
             </nav>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Aktifkan mode gelap"
+                aria-pressed="false">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path
+                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41">
+                    </path>
+                </svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path>
+                </svg>
+            </button>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
                 aria-label="Tampilkan navigasi">
                 <span></span><span></span><span></span>
