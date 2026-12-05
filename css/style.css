@@ -3364,6 +3364,24 @@ body.menu-preview-open {
   }
 }
 
+@media (min-width: 641px) {
+  #menu-paket-lama .menu-grid {
+    grid-auto-rows: 1fr;
+  }
+
+  #menu-paket-lama .menu-card {
+    height: auto;
+  }
+
+  #menu-paket-lama .menu-card-open {
+    height: 100%;
+  }
+
+  #menu-paket-lama .menu-card-hint {
+    margin-top: auto;
+  }
+}
+
 html[data-theme="dark"] {
   color-scheme: dark;
   --paper: #1a100b;
@@ -3427,10 +3445,6 @@ html[data-theme="dark"] .menu-preview-tagline {
 html[data-theme="dark"] .menu-tagline-note,
 html[data-theme="dark"] .menu-preview-tagline .menu-tagline-note {
   color: var(--tagline-note);
-}
-
-html[data-theme="dark"] #menu-paket-lama .menu-grid {
-  grid-auto-rows: 1fr;
 }
 
 @media (max-width: 640px) {
