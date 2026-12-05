@@ -1,6 +1,16 @@
 (function () {
   var config = window.NAURA_ASSETS || { settings: {}, items: {} };
 
+  function copyImageSize(from, to) {
+    if (!from || !to) return;
+    var width = from.getAttribute("width");
+    var height = from.getAttribute("height");
+    if (width && height) {
+      to.setAttribute("width", width);
+      to.setAttribute("height", height);
+    }
+  }
+
   function makePlaceholder(slot, item) {
     var placeholder = document.createElement("span");
     placeholder.className = "asset-placeholder";
@@ -34,7 +44,16 @@
       var image = document.createElement("img");
       image.src = item.src;
       image.alt = item.alt || "";
-      image.loading = slot.closest(".hero") ? "eager" : "lazy";
+      if (item.width && item.height) {
+        image.setAttribute("width", item.width);
+        image.setAttribute("height", item.height);
+      }
+      if (slot.closest(".hero")) {
+        image.loading = "eager";
+        image.fetchPriority = "high";
+      } else {
+        image.loading = "lazy";
+      }
       image.decoding = "async";
       image.onerror = function () {
         makePlaceholder(slot, item);
@@ -582,6 +601,7 @@
         frame.className = "review-photo-frame";
         img.src = firstImg ? firstImg.getAttribute("src") : "";
         img.alt = firstImg ? firstImg.getAttribute("alt") : "Foto ulasan";
+        copyImageSize(firstImg, img);
         img.loading = "lazy";
         img.decoding = "async";
         frame.appendChild(img);
@@ -634,6 +654,7 @@
       var img = link.querySelector("img");
       image.src = link.getAttribute("href");
       image.alt = img ? img.getAttribute("alt") : link.getAttribute("aria-label");
+      copyImageSize(img, image);
       prevButton.hidden = photos.length < 2;
       nextButton.hidden = photos.length < 2;
       indicator.hidden = photos.length < 2;
@@ -1325,6 +1346,7 @@
       dialog.classList.toggle("menu-preview-image-only", !hasTitle && !hasText);
       image.src = source.getAttribute("src");
       image.alt = "";
+      copyImageSize(source, image);
       previewTitle.textContent = hasTitle ? data.title : "";
       if (previewTagline) renderTaglines(previewTagline, data.taglines);
       renderPreviewText(previewText, text);
@@ -1534,6 +1556,7 @@
       if (dialogImage) {
         var src = media ? media.getAttribute("src") : "";
         dialogImage.src = src || "";
+        copyImageSize(media, dialogImage);
         dialogImage.hidden = !src;
       }
       dialogDate.textContent = time ? tiktokFullDate(time.getAttribute("datetime")) : "";

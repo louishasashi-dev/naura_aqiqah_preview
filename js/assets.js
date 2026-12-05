@@ -5,6 +5,8 @@ window.NAURA_ASSETS = {
   items: {
     logo: {
       src: "assets/img/logo/LogoNauraAqiqah.png",
+      width: 502,
+      height: 167,
       alt: "Logo Naura Aqiqah",
       label: "Logo Naura Aqiqah",
       status: "ALTERNATIF",
@@ -12,7 +14,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     hero: {
-      src: "assets/img/logo/hero-primary-img.png",
+      src: "assets/img/logo/hero-primary-img.webp",
+      width: 612,
+      height: 407,
       alt: "Foto utama Naura Aqiqah",
       label: "Hero — hero-primary-img.png",
       status: "ALTERNATIF",
@@ -20,7 +24,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     aboutIcon: {
-      src: "assets/img/logo/iconnauraaqiqah-kambing.png",
+      src: "assets/img/logo/iconnauraaqiqah-kambing.webp",
+      width: 202,
+      height: 207,
       alt: "Ikon Naura Aqiqah",
       label: "Ikon About",
       status: "ALTERNATIF",
@@ -28,7 +34,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     menu1: {
-      src: "assets/img/menu_dan_boneka/revisi-baru/paket-masakan-hemat-naura.jpeg",
+      src: "assets/img/menu_dan_boneka/revisi-baru/paket-masakan-hemat-naura.webp",
+      width: 1279,
+      height: 1600,
       alt: "",
       label: "Paket Hemat",
       status: "ALTERNATIF",
@@ -37,6 +45,8 @@ window.NAURA_ASSETS = {
     },
     menu2: {
       src: "assets/img/menu_dan_boneka/revisi-baru/paket-masakan-exclusive-naura.jpeg",
+      width: 1024,
+      height: 1280,
       alt: "",
       label: "Paket Exclusive",
       status: "ALTERNATIF",
@@ -44,7 +54,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     olahanRendang: {
-      src: "assets/img/menu_dan_boneka/menu/olahan-daging/rendang-kambing-hd.jpg",
+      src: "assets/img/menu_dan_boneka/menu/olahan-daging/rendang-kambing-hd.webp",
+      width: 1024,
+      height: 1024,
       alt: "rendang kambing",
       label: "rendang kambing",
       status: "ALTERNATIF",
@@ -52,7 +64,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     olahanSate: {
-      src: "assets/img/menu_dan_boneka/menu/olahan-daging/sate-kambing-HADEREAL.jpg",
+      src: "assets/img/menu_dan_boneka/menu/olahan-daging/sate-kambing-HADEREAL.webp",
+      width: 1024,
+      height: 1024,
       alt: "sate kambing",
       label: "sate kambing",
       status: "ALTERNATIF",
@@ -60,7 +74,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     olahanSemur: {
-      src: "assets/img/menu_dan_boneka/menu/olahan-daging/semur-kambing-hd.jpg",
+      src: "assets/img/menu_dan_boneka/menu/olahan-daging/semur-kambing-hd.webp",
+      width: 1024,
+      height: 1024,
       alt: "semur kambing",
       label: "semur kambing",
       status: "ALTERNATIF",
@@ -68,7 +84,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     olahanTeriyaki: {
-      src: "assets/img/menu_dan_boneka/menu/olahan-daging/teriyaki-KWAMBENG-HWADERWUEAL.jpg",
+      src: "assets/img/menu_dan_boneka/menu/olahan-daging/teriyaki-KWAMBENG-HWADERWUEAL.webp",
+      width: 1024,
+      height: 1024,
       alt: "teriyaki kambing",
       label: "teriyaki kambing",
       status: "ALTERNATIF",
@@ -76,7 +94,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     olahanSop: {
-      src: "assets/img/menu_dan_boneka/menu/olahan-tulang/sop-kambing-hd.jpg",
+      src: "assets/img/menu_dan_boneka/menu/olahan-tulang/sop-kambing-hd.webp",
+      width: 1696,
+      height: 624,
       alt: "sop kambing",
       label: "sop kambing",
       status: "ALTERNATIF",
@@ -84,7 +104,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     olahanGulai: {
-      src: "assets/img/menu_dan_boneka/menu/olahan-tulang/gulai-kambing-hd.jpg",
+      src: "assets/img/menu_dan_boneka/menu/olahan-tulang/gulai-kambing-hd.webp",
+      width: 1696,
+      height: 624,
       alt: "gulai kambing",
       label: "gulai kambing",
       status: "ALTERNATIF",
@@ -92,7 +114,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     olahanTongseng: {
-      src: "assets/img/menu_dan_boneka/menu/olahan-tulang/tongseng-kambing-hd.jpg",
+      src: "assets/img/menu_dan_boneka/menu/olahan-tulang/tongseng-kambing-hd.webp",
+      width: 1696,
+      height: 624,
       alt: "tongseng kambing",
       label: "tongseng kambing",
       status: "ALTERNATIF",
@@ -100,7 +124,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     doc1: {
-      src: "assets/img/dokumentasi-pengiriman/docs-1.jpeg",
+      src: "assets/img/dokumentasi-pengiriman/docs-1.webp",
+      width: 1080,
+      height: 860,
       alt: "Dokumentasi Naura Aqiqah 1",
       label: "Dokumentasi 1",
       status: "ALTERNATIF",
@@ -108,7 +134,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     doc2: {
-      src: "assets/img/dokumentasi-pengiriman/docs-2.jpeg",
+      src: "assets/img/dokumentasi-pengiriman/docs-2.webp",
+      width: 1080,
+      height: 860,
       alt: "Dokumentasi Naura Aqiqah 2",
       label: "Dokumentasi 2",
       status: "ALTERNATIF",
@@ -116,7 +144,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     doc3: {
-      src: "assets/img/dokumentasi-pengiriman/docs-3.jpeg",
+      src: "assets/img/dokumentasi-pengiriman/docs-3.webp",
+      width: 1080,
+      height: 860,
       alt: "Dokumentasi Naura Aqiqah 3",
       label: "Dokumentasi 3",
       status: "ALTERNATIF",
@@ -124,7 +154,9 @@ window.NAURA_ASSETS = {
       enabled: true
     },
     doc4: {
-      src: "assets/img/dokumentasi-pengiriman/docs-4.jpeg",
+      src: "assets/img/dokumentasi-pengiriman/docs-4.webp",
+      width: 1080,
+      height: 860,
       alt: "Dokumentasi Naura Aqiqah 4",
       label: "Dokumentasi 4",
       status: "ALTERNATIF",
@@ -148,7 +180,7 @@ window.NAURA_ASSETS = {
       enabled: false
     },
     decor1: {
-      src: "assets/img/Asset-naura/Asset%201@2x.png",
+      src: "",
       alt: "",
       label: "Dekorasi 1",
       status: "OPSIONAL",
@@ -156,7 +188,7 @@ window.NAURA_ASSETS = {
       enabled: false
     },
     decor3: {
-      src: "assets/img/Asset-naura/Asset%203@2x.png",
+      src: "",
       alt: "",
       label: "Dekorasi 3",
       status: "OPSIONAL",
@@ -164,7 +196,7 @@ window.NAURA_ASSETS = {
       enabled: false
     },
     decor4: {
-      src: "assets/img/Asset-naura/Asset%204@2x.png",
+      src: "",
       alt: "",
       label: "Dekorasi 4",
       status: "OPSIONAL",
