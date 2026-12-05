@@ -1352,11 +1352,22 @@
       update();
     }
 
+    function triggerIndex(button) {
+      var direct = buttons.indexOf(button);
+      if (direct >= 0) return direct;
+      var key = button.getAttribute("data-preview");
+      if (!key) return -1;
+      for (var i = 0; i < buttons.length; i += 1) {
+        if (buttons[i].getAttribute("data-preview") === key) return i;
+      }
+      return -1;
+    }
+
     function open(button) {
-      var nextIndex = buttons.indexOf(button);
+      var nextIndex = triggerIndex(button);
       if (nextIndex < 0 || dialog.open) return;
       index = nextIndex;
-      lastTrigger = button;
+      lastTrigger = buttons[nextIndex];
       update();
       var scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
       document.documentElement.style.setProperty("--menu-preview-scrollbar-width", scrollbarWidth + "px");
@@ -1604,7 +1615,34 @@
     var reviewCards = setupReviewCards(testimoniRoot);
     var menuPriceRoot = document.querySelector("[data-carousel='menu-harga']");
     var menuPriceControl = {};
-    var olahanControl = {};
+    var olahanRoots = [
+      document.querySelector("[data-carousel='olahan-daging']"),
+      document.querySelector("[data-carousel='olahan-tulang']")
+    ];
+    var olahanControls = [];
+    var olahanControl = {
+      pauseAutoplay: function () {
+        olahanControls.forEach(function (control) { control.pause(); });
+      },
+      resumeAutoplay: function () {
+        olahanControls.forEach(function (control) { control.resume(); });
+      }
+    };
+    function syncOlahanClones(root) {
+      return function () {
+        if (!root) return;
+        var viewport = root.querySelector(".doc-viewport");
+        var track = root.querySelector(".doc-track");
+        if (!viewport || !track) return;
+        var bounds = viewport.getBoundingClientRect();
+        track.querySelectorAll(".doc-card.is-clone").forEach(function (card) {
+          var box = card.getBoundingClientRect();
+          var visible = box.right > bounds.left + 1 && box.left < bounds.right - 1;
+          card.inert = !visible;
+          card.setAttribute("aria-hidden", String(!visible));
+        });
+      };
+    }
     var menuPrice = createCarousel(menuPriceRoot, {
       viewport: ".menu-price-viewport",
       track: ".menu-price-track",
@@ -1614,7 +1652,9 @@
       next: ".menu-price-next",
       loop: false,
       autoplay: true,
-      registerAutoplayControl: function (control) { menuPriceControl = control; }
+      registerAutoplayControl: function (control) {
+        menuPriceControl = { pauseAutoplay: control.pause, resumeAutoplay: control.resume };
+      }
     });
     var menuPreview = setupMenuPreview(menuPriceRoot, menuPriceControl);
     var olahanPreview = setupMenuPreview(document.getElementById("masakan"), olahanControl);
@@ -1629,7 +1669,7 @@
       next: ".doc-next",
       autoplay: true
     });
-    var olahanDaging = createCarousel(document.querySelector("[data-carousel='olahan-daging']"), {
+    var olahanDaging = createCarousel(olahanRoots[0], {
       viewport: ".daging-viewport",
       track: ".daging-track",
       item: ".daging-card",
@@ -1637,7 +1677,19 @@
       prev: ".daging-prev",
       next: ".daging-next",
       autoplay: true,
-      registerAutoplayControl: function (control) { olahanControl = control; }
+      registerAutoplayControl: function (control) { olahanControls.push(control); },
+      onSettle: syncOlahanClones(olahanRoots[0])
+    });
+    var olahanTulang = createCarousel(olahanRoots[1], {
+      viewport: ".tulang-viewport",
+      track: ".tulang-track",
+      item: ".tulang-card",
+      counter: ".tulang-counter",
+      prev: ".tulang-prev",
+      next: ".tulang-next",
+      autoplay: true,
+      registerAutoplayControl: function (control) { olahanControls.push(control); },
+      onSettle: syncOlahanClones(olahanRoots[1])
     });
     var youtube = createCarousel(youtubeRoot, {
       viewport: ".yt-viewport",
@@ -1675,6 +1727,7 @@
     });
     if (docs) instances.push(docs);
     if (olahanDaging) instances.push(olahanDaging);
+    if (olahanTulang) instances.push(olahanTulang);
     if (menuPrice) instances.push(menuPrice);
     if (menuPreview) instances.push(menuPreview);
     if (olahanPreview) instances.push(olahanPreview);

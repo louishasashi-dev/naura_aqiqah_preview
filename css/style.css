@@ -1302,9 +1302,8 @@ h3 {
   aspect-ratio: 1 / 1;
 }
 
-.tulang-grid {
-  width: min(100%, 820px);
-  grid-template-columns: 1fr;
+.doc-card.tulang-card {
+  flex: 0 0 calc((100% - 20px) / 2);
 }
 
 .tulang-card .menu-photo {
@@ -2429,6 +2428,20 @@ body.menu-preview-open {
   gap: 16px;
 }
 
+@media (min-width: 981px) {
+  .contact-grid > :last-child {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 980px) {
+  .contact-grid > :last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 8px);
+    justify-self: center;
+  }
+}
+
 .contact-card {
   display: flex;
   align-items: center;
@@ -2822,10 +2835,6 @@ body.menu-preview-open {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .tulang-grid {
-    grid-template-columns: 1fr;
-  }
-
   .package-grid,
   .article-grid {
     grid-template-columns: 1fr;
@@ -3064,7 +3073,8 @@ body.menu-preview-open {
   }
 
   .menu-price-card,
-  .doc-card.daging-card {
+  .doc-card.daging-card,
+  .doc-card.tulang-card {
     flex-basis: 100%;
   }
 
